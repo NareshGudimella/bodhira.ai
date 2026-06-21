@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bodhira LMS — Teacher Web Screens</title>
+<link rel="stylesheet" href="library.css">
+</head>
+<body>
+
+<div class="mod-head">
+  <a class="back" href="index.html">← Library</a>
+  <div><div class="mh-title">📚 Teacher</div><div class="mh-sub">Module 03 · 6 web screens</div></div>
+  <div class="spacer"></div>
+  <span class="mh-pill">Bodhira Web UI</span>
+</div>
+
+<div class="gallery">
+
+  <!-- 03.1 Dashboard -->
+  <div class="frame-cap"><span class="num">03.1</span><span class="t">Dashboard</span><span class="s">Stat cards · class · quick actions</span></div>
+  <div class="frame">
+    <div class="frame-bar"><div class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><div class="url"><span class="lock">🔒</span> bodhira.ai/teacher</div></div>
+    <div class="frame-view"><div class="app-shell"><aside class="sidebar" data-side="teacher" data-active="dash"></aside><main class="main">
+      <div class="notif-float"><button class="icon-btn">🔔<span class="dot"></span></button></div>
+      <div class="page-head"><div><div class="sub" style="margin:0">Welcome back,</div><div class="title">Anita Sharma 👋</div><div class="sub">🏫 Bodhira Demo School · 1 class · 1 student</div></div></div>
+      <div class="metric-grid">
+        <div class="metric-card"><div class="mc-icon i-rose">📋</div><div class="mc-label">Pending Grading</div><div class="mc-value">1</div><div class="mc-note">Needs your review</div></div>
+        <div class="metric-card"><div class="mc-icon i-violet">📑</div><div class="mc-label">Active Assignments</div><div class="mc-value">1</div><div class="mc-note">In progress</div></div>
+        <div class="metric-card"><div class="mc-icon i-amber">✏️</div><div class="mc-label">Published Quizzes</div><div class="mc-value">15</div><div class="mc-note">Total quizzes</div></div>
+        <div class="metric-card"><div class="mc-icon i-green">✅</div><div class="mc-label">Marked Today</div><div class="mc-value">0</div><div class="mc-note">Submissions</div></div>
+      </div>
+      <div class="grid grid-2-3 section">
+        <div><div class="section-head"><h2>📖 Your Classes</h2><span class="see-all">See all classes →</span></div>
+          <div class="card"><div class="flex gap" style="gap:16px"><div class="cl-thumb" style="background:linear-gradient(135deg,#F59E0B,#EF4444);width:130px;height:120px;font-size:46px">🏫</div><div style="flex:1"><div class="flex between"><div style="font-family:'Poppins';font-size:20px;font-weight:800">Grade 9 - A</div><span style="font-size:18px;color:var(--text-3)">⋮</span></div><div style="font-size:12px;color:var(--primary-dark);font-weight:700;letter-spacing:.5px">1 STUDENTS</div><div style="font-size:12px;color:var(--text-3);margin:14px 0 6px">Continue where you left off</div><div class="flex between items-center"><span style="font-size:14px;font-weight:700">📘 Chapter 1: Number Systems</span><span class="pct">40%</span></div><div class="progress-wrap"><div class="progress-fill" style="width:40%"></div></div><button class="btn btn-brand btn-sm btn-block mt">Open class →</button></div></div></div>
+        </div>
+        <div><div class="section-head"><h2>📂 Recent Submissions</h2><span class="see-all">View all →</span></div>
+          <div class="row-card" style="margin:0"><div class="row-icon i-rose">📄</div><div class="row-body"><div class="flex between items-center"><div class="t" style="font-size:14px">Chapter 1 Practice Sheet</div><span class="pill pill-green">Submitted</span></div><div class="m">Rahul Verma · Grade 9 - A</div><div style="font-size:11px;color:var(--text-3);margin-top:6px">1 week ago</div></div></div>
+        </div>
+      </div>
+      <div class="section"><div class="section-head"><h2>✨ Quick Actions</h2></div>
+        <div class="qa-grid"><div class="qa-card"><div class="qa-ico i-rose">📝</div><div class="qa-t">Create Assignment</div><div class="qa-s">Assign tasks to students →</div></div><div class="qa-card"><div class="qa-ico i-violet">❓</div><div class="qa-t">Create Quiz</div><div class="qa-s">Add questions and publish →</div></div><div class="qa-card"><div class="qa-ico i-green">📹</div><div class="qa-t">Schedule Live Class</div><div class="qa-s">Plan and host a session →</div></div><div class="qa-card"><div class="qa-ico i-amber">📊</div><div class="qa-t">View Reports</div><div class="qa-s">Track progress →</div></div></div>
+      </div>
+    </main></div></div>
+  </div>
+
+  <!-- 03.2 My Classes -->
+  <div class="frame-cap"><span class="num">03.2</span><span class="t">My Classes</span><span class="s">Class cards · attendance</span></div>
+  <div class="frame">
+    <div class="frame-bar"><div class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><div class="url"><span class="lock">🔒</span> bodhira.ai/teacher/classes</div></div>
+    <div class="frame-view"><div class="app-shell"><aside class="sidebar" data-side="teacher" data-active="classes"></aside><main class="main">
+      <div class="notif-float"><button class="icon-btn">🔔<span class="dot"></span></button></div>
+      <div class="page-head"><div><div class="title">My Classes</div><div class="sub">1 class</div></div></div>
+      <div class="hero-card" style="padding:26px;display:flex;align-items:center;gap:20px"><div style="font-size:54px">🏫</div><div style="flex:1"><div style="font-family:'Poppins';font-size:22px;font-weight:800">Manage your classes with ease</div><div style="opacity:.8;margin-top:6px">View class details, track attendance and engage better with your students.</div></div><div style="font-size:60px">📚</div></div>
+      <div class="section-head"><h2>Your Classes</h2><div class="flex gap"><div class="seg"><button class="active">▦</button><button>☰</button></div><button class="btn btn-brand btn-sm">+ Add Class</button></div></div>
+      <div class="card"><div class="flex between items-center wrap" style="gap:16px"><div class="flex items-center gap" style="gap:16px"><div class="sc-icon i-blue" style="width:64px;height:64px;font-size:30px;border-radius:15px;display:flex;align-items:center;justify-content:center">🏫</div><div><div style="font-family:'Poppins';font-size:20px;font-weight:800">Grade 9 - A</div><div style="font-size:12px;color:var(--primary-dark);font-weight:700">1 STUDENT · A.Y 2026-27</div></div></div><span style="font-size:18px;color:var(--text-3)">⋯</span></div><div class="flex gap mt" style="gap:30px;border-top:1px solid var(--border-2);padding-top:16px"><div><div style="font-size:11px;color:var(--text-3);font-weight:700">CLASS TEACHER</div><div style="font-size:13px;font-weight:700">👤 Anita Sharma</div></div><div><div style="font-size:11px;color:var(--text-3);font-weight:700">CREATED ON</div><div style="font-size:13px;font-weight:700">📅 12 May 2026</div></div></div><div class="flex gap mt"><button class="btn btn-brand btn-sm">📊 Overview</button><button class="btn btn-ghost btn-sm">👥 Attendance</button></div></div>
+    </main></div></div>
+  </div>
+
+  <!-- 03.3 Assignments -->
+  <div class="frame-cap"><span class="num">03.3</span><span class="t">Assignments</span><span class="s">Create &amp; track submissions</span></div>
+  <div class="frame">
+    <div class="frame-bar"><div class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><div class="url"><span class="lock">🔒</span> bodhira.ai/teacher/assignments</div></div>
+    <div class="frame-view"><div class="app-shell"><aside class="sidebar" data-side="teacher" data-active="assign"></aside><main class="main">
+      <div class="page-head"><div><div class="title">Assignments</div><div class="sub">2 total assignments</div></div><button class="btn btn-brand">+ New Assignment</button></div>
+      <div class="banner" style="margin:0 0 20px"><span class="be">📋</span><div style="flex:1"><div class="bt">Create and manage assignments for your students.</div><div class="bs">Track submissions and keep your class on the right path.</div></div></div>
+      <div class="row-card"><div class="row-icon i-rose">📄</div><div class="row-body"><div class="t">Chapter 1 Practice Sheet</div><div class="m"><span>Grade 9 - A</span><span>Mathematics</span><span>📅 Due Jun 09, 2026</span><span class="pill pill-gray">📋 50 marks</span></div></div><div style="text-align:right"><span class="pill pill-green">1 submission</span><div style="font-size:20px;color:var(--text-3);margin-top:8px">→</div></div></div>
+      <div class="row-card"><div class="row-icon i-rose">📄</div><div class="row-body"><div class="t">Polynomials Worksheet</div><div class="m"><span>Grade 9 - A</span><span>Mathematics</span><span>📅 Due Jun 16, 2026</span><span class="pill pill-gray">📋 30 marks</span></div></div><div style="text-align:right"><span class="pill pill-amber">0 submissions</span><div style="font-size:20px;color:var(--text-3);margin-top:8px">→</div></div></div>
+    </main></div></div>
+  </div>
+
+  <!-- 03.4 Quizzes -->
+  <div class="frame-cap"><span class="num">03.4</span><span class="t">My Quizzes</span><span class="s">Created quizzes · attempts</span></div>
+  <div class="frame">
+    <div class="frame-bar"><div class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><div class="url"><span class="lock">🔒</span> bodhira.ai/teacher/quizzes</div></div>
+    <div class="frame-view"><div class="app-shell"><aside class="sidebar" data-side="teacher" data-active="quiz"></aside><main class="main">
+      <div class="notif-float"><button class="icon-btn">🔔<span class="dot"></span></button></div>
+      <div class="page-head"><div><div class="title">My Quizzes</div><div class="sub">16 quizzes created</div></div><button class="btn btn-brand">+ New Quiz</button></div>
+      <div class="row-card"><div class="row-icon i-amber">✏️</div><div class="row-body"><div class="t">Quiz – Chapter 2: Beehive Poems</div><div class="m"><span>English</span><span>5 Q</span><span>⏱ 10 min</span><span>10 marks</span></div></div><div style="text-align:right"><span class="pill pill-green">1 attempt</span><div style="font-size:20px;color:var(--danger);margin-top:8px">→</div></div></div>
+      <div class="row-card"><div class="row-icon i-rose">✏️</div><div class="row-body"><div class="t">Quiz – Chapter 3: Reading Skills</div><div class="m"><span>English</span><span>5 Q</span><span>⏱ 10 min</span><span>10 marks</span></div></div><div style="text-align:right"><span class="pill pill-green">1 attempt</span><div style="font-size:20px;color:var(--danger);margin-top:8px">→</div></div></div>
+      <div class="row-card"><div class="row-icon i-rose">✏️</div><div class="row-body"><div class="t">Quiz – Chapter 1: India — Size &amp; Location</div><div class="m"><span>Social Studies</span><span>5 Q</span><span>⏱ 10 min</span><span>10 marks</span></div></div><div style="text-align:right"><span class="pill pill-green">1 attempt</span><div style="font-size:20px;color:var(--danger);margin-top:8px">→</div></div></div>
+      <div class="row-card"><div class="row-icon i-amber">✏️</div><div class="row-body"><div class="t">Quiz – Chapter 2: The French Revolution</div><div class="m"><span>Social Studies</span><span>5 Q</span><span>⏱ 10 min</span><span>10 marks</span></div></div><div style="text-align:right"><span class="pill pill-amber">0 attempts</span><div style="font-size:20px;color:var(--danger);margin-top:8px">→</div></div></div>
+    </main></div></div>
+  </div>
+
+  <!-- 03.5 Live Classes -->
+  <div class="frame-cap"><span class="num">03.5</span><span class="t">Live Classes</span><span class="s">Schedule &amp; host sessions</span></div>
+  <div class="frame">
+    <div class="frame-bar"><div class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><div class="url"><span class="lock">🔒</span> bodhira.ai/teacher/live</div></div>
+    <div class="frame-view"><div class="app-shell"><aside class="sidebar" data-side="teacher" data-active="live"></aside><main class="main">
+      <div class="page-head"><div><div class="title">📹 Live Classes</div><div class="sub">Schedule and host sessions for your class.</div></div><button class="btn btn-brand">+ Schedule Class</button></div>
+      <div class="section-head"><h2>🗓 Upcoming (0)</h2></div>
+      <div class="empty"><div class="e">🗓️</div><div class="t">No upcoming classes</div><div class="s">Schedule a new live class to get started.</div></div>
+      <div class="section"><div class="section-head"><h2>🕐 Past (2)</h2></div>
+        <div class="row-card"><div class="row-icon i-rose">√x</div><div class="row-body"><div class="flex between items-center wrap"><div><span class="pill pill-amber">Mathematics</span><div class="t" style="margin-top:6px">Algebra revision smoke test</div></div><span class="pill pill-green">Ended</span></div><div class="m"><span>📅 Jun 5, 2026</span><span>🕐 12:54 AM · 1 attended</span></div></div><button class="btn btn-outline btn-sm">▶ Recording</button></div>
+        <div class="row-card"><div class="row-icon i-violet">&lt;/&gt;</div><div class="row-body"><div class="flex between items-center wrap"><div><span class="pill pill-violet">Computer Science</span><div class="t" style="margin-top:6px">API smoke class</div></div><span class="pill pill-green">Ended</span></div><div class="m"><span>📅 Jun 7, 2026</span><span>🕐 4:30 AM · 1 attended</span></div></div><button class="btn btn-outline btn-sm">▶ Recording</button></div>
+      </div>
+    </main></div></div>
+  </div>
+
+  <!-- 03.6 Parent Chats -->
+  <div class="frame-cap"><span class="num">03.6</span><span class="t">Parent Chats</span><span class="s">Conversation list · thread</span></div>
+  <div class="frame">
+    <div class="frame-bar"><div class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><div class="url"><span class="lock">🔒</span> bodhira.ai/teacher/chats</div></div>
+    <div class="frame-view"><div class="app-shell"><aside class="sidebar" data-side="teacher" data-active="chat"></aside><main class="main">
+      <div class="page-head"><div><div class="title">💬 Parent Chats</div><div class="sub">1 conversation</div></div></div>
+      <div class="chat-shell">
+        <div class="chat-list"><input class="chat-search" placeholder="🔍 Search chats…"><div class="chat-item active"><div class="chat-avatar" style="background:linear-gradient(135deg,#C42060,#7A1F3D)">S</div><div style="flex:1;min-width:0"><div class="flex between"><span class="ci-name">Suresh Verma</span><span class="ci-time">2 days ago</span></div><div class="ci-last">Hello sir.</div></div><span style="width:9px;height:9px;border-radius:50%;background:var(--danger);flex-shrink:0"></span></div></div>
+        <div class="chat-main">
+          <div class="chat-head"><div class="chat-avatar" style="width:40px;height:40px;background:linear-gradient(135deg,#C42060,#7A1F3D)">S</div><div><div style="font-weight:800">Suresh Verma</div><div style="font-size:12px;color:var(--text-3)">Parent</div></div><div style="margin-left:auto" class="flex gap"><button class="icon-btn" style="width:38px;height:38px;font-size:16px">⋯</button><button class="icon-btn" style="width:38px;height:38px;font-size:16px">🔔<span class="dot"></span></button></div></div>
+          <div class="chat-body"><div style="text-align:center;font-size:11px;color:var(--text-3);font-weight:600">June 08, 2026</div><div class="bubble them">Hello sir, how is Rahul doing in Mathematics?<div class="ts">10:05 AM</div></div><div class="bubble me">Hello! He's improving steadily — keep encouraging daily practice. 👍<div class="ts">10:07 AM ✓✓</div></div></div>
+          <div class="chat-input"><button class="icon-btn" style="width:42px;height:42px">📎</button><input placeholder="Type a message…"><button class="send-btn">➤</button></div>
+        </div>
+      </div>
+    </main></div></div>
+  </div>
+
+  <div class="foot-note">Bodhira LMS · Teacher web screens — <a href="index.html" style="color:var(--primary-dark);font-weight:700">← back to library</a></div>
+</div>
+
+<script src="sidebars.js"></script>
+<script src="reveal.js"></script>
+</body>
+</html>

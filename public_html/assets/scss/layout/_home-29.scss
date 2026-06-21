@@ -1,0 +1,76 @@
+@use "../utilities" as *;
+
+/**----------------------------------------
+START: Home 29 CSS
+----------------------------------------*/
+.mb-minuas-30 {
+    margin-bottom: -30px;
+}
+
+.row-reverse {
+    flex-direction: row-reverse;
+}
+
+//hero-section-29
+.hero-section-29 {
+    padding: 96px 0 60px 0;
+
+    .hero-wrap-23 {
+        .hero-content-25 {
+            .hero-btn-wrap {
+                margin-bottom: 50px;
+            }
+        }
+    }
+
+    .hero-img-wrap-25 {
+        top: 83px;
+        right: 307px;
+
+        @include breakpoint(xxl) {
+            right: 80px;
+        }
+        @include breakpoint(xl) {
+            right: 20px;
+        }
+    }
+
+    .about-counter-wrapper {
+        .about-counter-item-2 {
+            background: rgba(255, 255, 255, 0.15);
+
+            .title {
+                color: #FFFFFF;
+
+                span {
+                    color: #FFFFFF;
+
+                }
+            }
+
+            p {
+                color: rgba(255, 255, 255, 0.5);
+            }
+        }
+    }
+}
+
+//testimonial-section-29
+.testimonial-section-29 {
+    .testi-item-15 {
+        box-shadow: inset 0px 4px 44px rgba(0, 0, 0, 0.25);
+    }
+
+    .testi-carousel-wrap-15 {
+        .swiper-arrow {
+            .swiper-nav {
+                color: #0DAFA0;
+                border: 1px solid rgba(0, 0, 0, 0.1);
+
+                &:hover {
+                    color: var(--ed-color-common-white);
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bodhira — Premium Motion Preview</title>
+<!-- Loads the REAL production assets so this verifies the live look -->
+<link rel="stylesheet" href="styles.css"/>
+<style>
+  /* Minimal page-local styles mirroring the student dashboard cards */
+  .dash-greet{margin-bottom:22px}
+  .dg-eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--text-3)}
+  .dg-name{font-family:'Poppins',sans-serif;font-size:32px;font-weight:900;letter-spacing:-.02em;margin-top:2px}
+  .dg-sub{font-size:14px;color:var(--text-2);margin-top:4px}
+  .s4grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+  .s4card{background:linear-gradient(160deg,#2A1118,#170A0E);border:1px solid rgba(196,149,96,.18);border-radius:18px;padding:18px;color:#F5E6CE}
+  .s4top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .s4ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;border:1px solid rgba(196,149,96,.2)}
+  .s4label{font-size:11px;font-weight:800;letter-spacing:1px;color:rgba(245,230,206,.7)}
+  .s4value{font-family:'Poppins',sans-serif;font-size:30px;font-weight:900;color:#fff}
+  .s4cap{font-size:11px;color:rgba(245,230,206,.55);margin-top:2px}
+  .s4spark{display:flex;align-items:flex-end;gap:5px;height:46px;margin-top:14px}
+  .s4bar{flex:1;border-radius:4px 4px 2px 2px;min-height:6px;background:linear-gradient(180deg,#E2B873,#C49560)}
+  .pov-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+  .pm-card{background:var(--bg);border:1px solid var(--border-2);border-radius:16px;padding:16px}
+  .pm-top{display:flex;align-items:center;gap:12px}
+  .pm-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px}
+  .pm-lbl{font-size:10px;font-weight:800;color:var(--text-3)}
+  .pm-val{font-family:'Poppins',sans-serif;font-size:22px;font-weight:900}
+  .pm-sub{font-size:11px;color:var(--text-2);margin:10px 0 8px}
+  .donut{width:168px;height:168px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto}
+  .donut-hole{width:112px;height:112px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .dh-num{font-family:'Poppins',sans-serif;font-size:30px;font-weight:900;color:#1A7A48}
+  .dh-cap{font-size:11px;color:var(--text-3);font-weight:700}
+  .vbars{display:flex;align-items:flex-end;gap:12px;height:160px;margin-top:8px}
+  .vbar-col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%}
+  .vbar-pct{font-size:11px;font-weight:800;color:var(--text-2);margin-bottom:4px}
+  .vbar-track{flex:1;width:100%;max-width:30px;display:flex;align-items:flex-end}
+  .vbar-fill{width:100%;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#A78BFA,#7C3AED)}
+  .vbar-lbl{font-size:10px;color:var(--text-3);font-weight:600;margin-top:8px}
+  .demo-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="mark">🧠</div>
+      <div><div class="title">Bodhira</div><div class="sub">LMS</div></div>
+    </div>
+    <div class="nav-group">
+      <div class="label">LEARN</div>
+      <a class="nav-link active" href="#"><span class="ico">🏠</span> Dashboard</a>
+      <a class="nav-link" href="#"><span class="ico">📚</span> Subjects</a>
+      <a class="nav-link" href="#"><span class="ico">✏️</span> Quizzes</a>
+      <a class="nav-link" href="#"><span class="ico">📝</span> Assignments</a>
+      <a class="nav-link" href="#ai"><span class="ico">🤖</span> AI Doubt Solver</a>
+      <a class="nav-link" href="#"><span class="ico">🎥</span> Live Classes</a>
+    </div>
+    <div class="nav-group">
+      <div class="label">ACCOUNT</div>
+      <a class="nav-link" href="#"><span class="ico">👤</span> Profile</a>
+      <a class="nav-link" href="#"><span class="ico">⚙️</span> Settings</a>
+    </div>
+    <div class="sidebar-user">
+      <div class="avatar">R</div>
+      <div><div class="name">Rahul Verma</div><div class="role">Student</div></div>
+      <button class="logout">Logout</button>
+    </div>
+  </aside>
+
+  <main class="main" style="position:relative;">
+    <div class="dash-greet">
+      <div class="dg-eyebrow">GOOD MORNING</div>
+      <div class="dg-name">Rahul Verma 👋</div>
+      <div class="dg-sub">You've completed 2/66 lessons (3%) — keep going!</div>
+    </div>
+
+    <div class="s4grid">
+      <div class="s4card"><div class="s4top"><div class="s4ico">📚</div><div class="s4label">SUBJECTS</div></div><div class="s4value">6</div><div class="s4cap">Enrolled Subjects</div><div class="s4spark"><div class="s4bar" style="height:40%"></div><div class="s4bar" style="height:60%"></div><div class="s4bar" style="height:45%"></div><div class="s4bar" style="height:80%"></div><div class="s4bar" style="height:55%"></div><div class="s4bar" style="height:30%"></div><div class="s4bar" style="height:50%"></div></div></div>
+      <div class="s4card"><div class="s4top"><div class="s4ico">✅</div><div class="s4label">COMPLETED</div></div><div class="s4value">2</div><div class="s4cap">Lessons Completed</div><div class="s4spark"><div class="s4bar" style="height:50%"></div><div class="s4bar" style="height:70%"></div><div class="s4bar" style="height:90%"></div><div class="s4bar" style="height:60%"></div><div class="s4bar" style="height:75%"></div><div class="s4bar" style="height:40%"></div><div class="s4bar" style="height:65%"></div></div></div>
+      <div class="s4card"><div class="s4top"><div class="s4ico">⭐</div><div class="s4label">XP POINTS</div></div><div class="s4value">280</div><div class="s4cap">Total XP Earned</div><div class="s4spark"><div class="s4bar" style="height:45%"></div><div class="s4bar" style="height:65%"></div><div class="s4bar" style="height:55%"></div><div class="s4bar" style="height:85%"></div><div class="s4bar" style="height:50%"></div><div class="s4bar" style="height:70%"></div><div class="s4bar" style="height:60%"></div></div></div>
+      <div class="s4card"><div class="s4top"><div class="s4ico">🔥</div><div class="s4label">STREAK</div></div><div class="s4value">15</div><div class="s4cap">Day Streak</div><div class="s4spark"><div class="s4bar" style="height:55%"></div><div class="s4bar" style="height:75%"></div><div class="s4bar" style="height:60%"></div><div class="s4bar" style="height:90%"></div><div class="s4bar" style="height:65%"></div><div class="s4bar" style="height:45%"></div><div class="s4bar" style="height:70%"></div></div></div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card card-pad-lg">
+        <div class="section-head"><h2>📊 Performance Overview</h2><span class="see-all">This Week ▾</span></div>
+        <div style="display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:center;">
+          <div>
+            <div class="donut" style="background:conic-gradient(#1A7A48 0 62%,#E0A93B 62% 87%,#E2DACE 87% 100%);">
+              <div class="donut-hole"><div class="dh-num">62%</div><div class="dh-cap">Completed</div></div>
+            </div>
+          </div>
+          <div class="vbars">
+            <div class="vbar-col"><div class="vbar-pct">85%</div><div class="vbar-track"><div class="vbar-fill" style="height:85%"></div></div><div class="vbar-lbl">Math</div></div>
+            <div class="vbar-col"><div class="vbar-pct">70%</div><div class="vbar-track"><div class="vbar-fill" style="height:70%"></div></div><div class="vbar-lbl">English</div></div>
+            <div class="vbar-col"><div class="vbar-pct">90%</div><div class="vbar-track"><div class="vbar-fill" style="height:90%"></div></div><div class="vbar-lbl">Science</div></div>
+            <div class="vbar-col"><div class="vbar-pct">75%</div><div class="vbar-track"><div class="vbar-fill" style="height:75%"></div></div><div class="vbar-lbl">Prog</div></div>
+            <div class="vbar-col"><div class="vbar-pct">60%</div><div class="vbar-track"><div class="vbar-fill" style="height:60%"></div></div><div class="vbar-lbl">Reason</div></div>
+            <div class="vbar-col"><div class="vbar-pct">80%</div><div class="vbar-track"><div class="vbar-fill" style="height:80%"></div></div><div class="vbar-lbl">Comm</div></div>
+          </div>
+        </div>
+        <div class="pov-mini">
+          <div class="pm-card"><div class="pm-top"><div class="pm-ico" style="background:#EDE9FE;color:#7C3AED">📘</div><div><div class="pm-lbl">ENROLLED SUBJECTS</div><div class="pm-val">6</div></div></div><div class="pm-sub">60% complete</div><div class="progress-wrap"><div class="progress-fill" style="width:60%;background:linear-gradient(90deg,#A78BFA,#7C3AED)"></div></div></div>
+          <div class="pm-card"><div class="pm-top"><div class="pm-ico" style="background:#FEF3C7;color:#B45309">⭐</div><div><div class="pm-lbl">AVERAGE SCORE</div><div class="pm-val">82%</div></div></div><div class="pm-sub">Keep it up!</div><div class="progress-wrap"><div class="progress-fill warning" style="width:82%"></div></div></div>
+          <div class="pm-card"><div class="pm-top"><div class="pm-ico" style="background:#DCFCE7;color:#15803D">🏅</div><div><div class="pm-lbl">TOTAL XP</div><div class="pm-val">280 XP</div></div></div><div class="pm-sub">Level 4</div><div class="progress-wrap"><div class="progress-fill success" style="width:80%"></div></div></div>
+        </div>
+      </div>
+
+      <div class="card card-pad-lg" style="text-align:center;">
+        <div class="section-head"><h2>Profile</h2></div>
+        <div class="pcomp" style="position:relative;width:116px;height:116px;margin:10px auto;">
+          <svg viewBox="0 0 120 120" width="116" height="116">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="var(--bg-2)" stroke-width="11"/>
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#7C3AED" stroke-width="11" stroke-linecap="round" stroke-dasharray="326.726" stroke-dashoffset="81.68" transform="rotate(-90 60 60)"/>
+          </svg>
+          <div class="pcomp-lbl" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;"><div class="n" style="font-family:'Poppins';font-size:26px;font-weight:900;color:#7C3AED">75%</div></div>
+        </div>
+        <div class="demo-actions" style="justify-content:center;">
+          <button class="btn btn-primary">Complete Profile</button>
+          <button class="btn btn-outline" onclick="pmToast('Saved successfully!')">Toast ✅</button>
+          <button class="btn btn-ghost" onclick="pmToast('AI is thinking…','ai')">AI Toast 🤖</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h2>Your Subjects</h2><a class="see-all" href="#">See all →</a></div>
+      <div class="grid grid-cards">
+        <a class="subject-card" href="#"><div class="icon" style="background:#EDE9FE;color:#7C3AED;">🔬</div><div><div class="name">Science</div><div class="meta">GRADE 9</div></div><span class="pill">8 chapters</span></a>
+        <a class="subject-card" href="#"><div class="icon" style="background:#DCFCE7;color:#15803D;">📐</div><div><div class="name">Mathematics</div><div class="meta">GRADE 9</div></div><span class="pill">12 chapters</span></a>
+        <a class="subject-card" href="#"><div class="icon" style="background:#FEF3C7;color:#B45309;">📖</div><div><div class="name">English</div><div class="meta">GRADE 9</div></div><span class="pill">6 chapters</span></a>
+        <a class="subject-card" href="#"><div class="icon" style="background:#FEE2E2;color:#B91C1C;">🌍</div><div><div class="name">Social Studies</div><div class="meta">GRADE 9</div></div><span class="pill">9 chapters</span></a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h2>Loading state (shimmer skeletons)</h2></div>
+      <div class="grid grid-cards">
+        <div class="card"><div class="skeleton" style="height:52px;width:52px;border-radius:14px;margin-bottom:12px;">.</div><div class="skeleton" style="height:14px;width:70%;margin-bottom:8px;">.</div><div class="skeleton" style="height:12px;width:40%;">.</div></div>
+        <div class="card"><div class="skeleton" style="height:52px;width:52px;border-radius:14px;margin-bottom:12px;">.</div><div class="skeleton" style="height:14px;width:60%;margin-bottom:8px;">.</div><div class="skeleton" style="height:12px;width:50%;">.</div></div>
+        <div class="card"><div class="skeleton" style="height:52px;width:52px;border-radius:14px;margin-bottom:12px;">.</div><div class="skeleton" style="height:14px;width:80%;margin-bottom:8px;">.</div><div class="skeleton" style="height:12px;width:45%;">.</div></div>
+      </div>
+    </div>
+
+    <div class="section" style="height:40vh;"></div>
+    <div class="hero-card">
+      <div class="greet">SCROLL REVEAL ✓</div>
+      <div class="name">This section faded up on scroll.</div>
+      <div class="tagline">Counters, progress bars, donuts, sheen sweeps, ripples, tilt, parallax, drawer & toasts all run from the production styles.css + enhance.js.</div>
+    </div>
+  </main>
+</div>
+<script src="enhance.js" defer></script>
+</body>
+</html>

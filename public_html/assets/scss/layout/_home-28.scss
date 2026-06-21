@@ -1,0 +1,188 @@
+@use "../utilities" as *;
+
+/**----------------------------------------
+START: Home 28 CSS
+----------------------------------------*/
+//hero-section-28
+.hero-section-28 {
+    background-color: #ffffff;
+    position: relative;
+    z-index: 1;
+    padding-bottom: 135px;
+
+    .shapes {
+        .shape-1 {
+            position: absolute;
+            top: inherit;
+            bottom: 0;
+            right: -119px;
+            z-index: -1;
+        }
+    }
+
+    .hero-content-25 {
+        .section-heading {
+            margin-bottom: 5px;
+
+            .sub-heading {
+                background-color: #07A698;
+                color: #ffffff;
+                border: none;
+
+                .heading-icon {
+                    background: rgba(255, 255, 255, 0.15);
+                    color: #fff;
+                }
+            }
+
+            .section-title {
+                color: #162726;
+            }
+        }
+
+        p {
+            font-family: 'Outfit';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 18px;
+            line-height: 28px;
+            color: rgba(22, 39, 38, 0.5);
+            margin-bottom: 32px;
+        }
+
+        .hero-btn-wrap {
+            margin-bottom: 60px;
+        }
+
+        .hero-28-icon-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+
+            .icon-wrap {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+
+                .icon {
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 50%;
+                    background-color: #07A698;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+
+                .icon-title {
+                    font-family: 'Outfit';
+                    font-style: normal;
+                    font-weight: 600;
+                    font-size: 16px;
+                    line-height: 24px;
+                    color: #162726;
+                    margin-bottom: 0;
+                }
+            }
+        }
+    }
+
+    .hero-img-wrap-25 {
+        top: 125px;
+        right: 196px;
+
+        @include breakpoint(xl) {
+            right: -120px;
+        }
+    }
+}
+
+//sponsor-28
+.sponsor-28 {
+    padding-top: 0;
+    background-color: transparent;
+    margin-top: -65px;
+}
+
+//about-section-28
+.about-section-28 {
+    .about-img-wrap-18 {
+        max-width: 100%;
+        height: 100%;
+
+        .about-img-2 {
+            max-width: 100%;
+        }
+
+        .about-counter {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+            @include breakpoint(md) {
+                display: none;
+            }
+        }
+    }
+
+    .about-content-18 {
+        padding-left: 0;
+    }
+}
+
+//faq-section-27
+.faq-section-27 {
+    .faq-img-wrap {
+        max-width: 627px;
+        height: 456px;
+
+        .faq-img {
+            max-width: 627px;
+            height: 456px;
+            left: 0;
+        }
+    }
+}
+
+//course-section-28
+.course-section-28 {
+    .course-item {
+        .course-content {
+            .course-list {
+                li {
+                    color: #FFFFFF;
+                }
+            }
+
+            .course-author-box {
+                .course-review {
+                    .point {
+                        color: #FFFFFF;
+                    }
+                }
+            }
+        }
+
+        .bottom-content {
+            .price {
+                color: #07A698;
+            }
+
+            .course-btn {
+                border: 1px solid #ffffff;
+
+                &:hover {
+                    background-color: #07A698;
+                }
+            }
+        }
+    }
+
+    .course-section-28-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 45px;
+    }
+}

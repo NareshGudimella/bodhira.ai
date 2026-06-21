@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bodhira LMS — Web Screens (Enterprise UI Kit)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@600;700;800;900&display=swap');
+
+/* ============================================================
+   Bodhira LMS — Enterprise Web Screens
+   Brand tokens mirror /assets/app-web/styles.css
+   ============================================================ */
+:root{
+  --primary:#C49560; --primary-dark:#A87840; --primary-light:#FDF4E8;
+  --brand:#2A0E13; --brand-mid:#3D1520; --brand-lift:#52202E;
+  --bg:#FEFAF6; --bg-2:#F7F0E6; --card:#FFFFFF; --page-bg:#F4ECE0;
+  --text:#1A0A0C; --text-2:#6B4A38; --text-3:#A8896A;
+  --border:#E8D4B8; --border-2:#F3E9D8;
+  --success:#1A7A48; --success-light:#EDFAF4;
+  --warning:#C47A20; --warning-light:#FFF8ED;
+  --danger:#C42020; --danger-light:#FEF2F2; --info:#1E3A8A;
+  --shadow-sm:0 1px 2px rgba(42,14,19,.05),0 0 0 1px rgba(42,14,19,.04);
+  --shadow-md:0 6px 18px rgba(42,14,19,.10),0 2px 5px rgba(42,14,19,.05);
+  --shadow-lg:0 22px 48px rgba(42,14,19,.15),0 5px 14px rgba(42,14,19,.08);
+  --glass:saturate(140%) blur(10px);
+  --sidebar-w:252px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--page-bg);color:var(--text);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+::selection{background:rgba(196,149,96,.3)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgba(168,120,64,.35);border-radius:10px;border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(168,120,64,.55);background-clip:content-box}
+
+/* ── Top Switcher Bar ── */
+.topbar{
+  position:sticky;top:0;z-index:200;
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  padding:12px 26px;
+  background:linear-gradient(135deg,#1A0A0C 0%,#2A0E13 55%,#3D1520 100%);
+  border-bottom:1px solid rgba(196,149,96,.22);
+  box-shadow:0 6px 22px rgba(42,14,19,.28);
+}
+.topbar .brand{display:flex;align-items:center;gap:12px;color:#fff;margin-right:6px}
+.topbar .brand .mark{
+  width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;
+  background:linear-gradient(135deg,rgba(196,149,96,.55),rgba(196,149,96,.12));
+  border:1px solid rgba(196,149,96,.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 22px rgba(196,149,96,.35);
+}
+.topbar .brand .t{font-family:'Poppins';font-weight:800;font-size:17px;letter-spacing:-.02em;line-height:1}
+.topbar .brand .s{font-size:9px;letter-spacing:3px;opacity:.6;margin-top:3px}
+.role-tabs{display:flex;gap:6px;background:rgba(255,255,255,.05);padding:5px;border-radius:14px;border:1px solid rgba(196,149,96,.18)}
+.role-tab{
+  display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;cursor:pointer;
+  font-size:13px;font-weight:700;color:rgba(245,224,192,.78);border:none;background:transparent;font-family:inherit;transition:.18s;
+}
+.role-tab:hover{color:#fff;background:rgba(196,149,96,.12)}
+.role-tab.active{
+  color:var(--brand);
+  background:linear-gradient(135deg,#F5D9A8,var(--primary));
+  box-shadow:0 4px 14px rgba(196,149,96,.4),inset 0 1px 0 rgba(255,255,255,.4);
+}
+.topbar .spacer{flex:1}
+.topbar .hint{font-size:11px;color:rgba(245,224,192,.55);letter-spacing:.4px}
+.topbar .gloss-pill{
+  font-size:11px;font-weight:700;color:var(--primary);padding:7px 13px;border-radius:999px;
+  background:rgba(196,149,96,.12);border:1px solid rgba(196,149,96,.3)
+}
+
+/* ── App Shell ── */
+.app-shell{display:none;grid-template-columns:var(--sidebar-w) 1fr;min-height:calc(100vh - 65px)}
+.app-shell.active{display:grid}
+
+/* ── Sidebar ── */
+.sidebar{
+  background:linear-gradient(180deg,#1A0A0C 0%,#2A0E13 48%,#3D1520 100%);
+  color:#F5E0C0;padding:22px 16px;position:sticky;top:65px;height:calc(100vh - 65px);overflow-y:auto;
+  border-right:1px solid rgba(196,149,96,.15)
+}
+.sidebar-brand{display:flex;align-items:center;gap:12px;padding:4px 8px 22px}
+.sidebar-brand .mark{
+  width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;
+  background:linear-gradient(135deg,rgba(196,149,96,.45),rgba(196,149,96,.12));
+  border:1px solid rgba(196,149,96,.32);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 20px rgba(196,149,96,.22)
+}
+.sidebar-brand .title{font-family:'Poppins';font-weight:800;font-size:18px;letter-spacing:-.02em}
+.sidebar-brand .sub{font-size:9px;letter-spacing:2.5px;opacity:.62;margin-top:2px}
+.nav-group{margin-bottom:16px}
+.nav-group .label{font-size:10px;letter-spacing:1.4px;font-weight:700;color:rgba(245,224,192,.5);padding:0 12px 8px}
+.nav-link{
+  display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:11px;font-size:13px;font-weight:600;
+  color:rgba(245,224,192,.85);transition:.16s;margin-bottom:3px;cursor:pointer;position:relative
+}
+.nav-link .ico{font-size:17px;width:22px;text-align:center}
+.nav-link:hover{background:rgba(196,149,96,.09);color:var(--primary);transform:translateX(2px)}
+.nav-link.active{
+  background:linear-gradient(135deg,rgba(196,149,96,.22),rgba(196,149,96,.05));
+  color:var(--primary);box-shadow:inset 0 0 0 1px rgba(196,149,96,.25)
+}
+.nav-link.active::before{content:"";position:absolute;left:-16px;top:8px;bottom:8px;width:3px;border-radius:0 4px 4px 0;background:var(--primary);box-shadow:0 0 12px var(--primary)}
+.sidebar-user{
+  margin-top:14px;padding:14px;border:1px solid rgba(196,149,96,.18);border-radius:16px;
+  background:rgba(196,149,96,.05)
+}
+.sidebar-user .top{display:flex;align-items:center;gap:11px}
+.sidebar-user .avatar{
+  width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:var(--brand);font-weight:800;font-size:15px;
+  box-shadow:0 0 0 3px rgba(196,149,96,.18)
+}
+.sidebar-user .name{font-size:13px;font-weight:700;color:#fff}
+.sidebar-user .role{font-size:11px;color:rgba(245,224,192,.6);letter-spacing:.5px}
+.sidebar-user .lvlbar{margin-top:12px}
+.sidebar-user .lvlbar .xpline{display:flex;justify-content:space-between;font-size:11px;color:rgba(245,224,192,.75);font-weight:600;margin-bottom:6px}
+.sidebar-user .lvlbar .track{height:7px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden}
+.sidebar-user .lvlbar .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#F5D9A8,var(--primary));box-shadow:0 0 10px rgba(196,149,96,.5)}
+.logout-btn{
+  margin-top:12px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:rgba(196,32,32,.14);color:#FCA5A5;padding:10px;border-radius:11px;font-size:12px;font-weight:700;
+  border:1px solid rgba(196,32,32,.2);cursor:pointer;font-family:inherit;transition:.15s
+}
+.logout-btn:hover{background:rgba(196,32,32,.24)}
+
+/* ── Main ── */
+.main{padding:26px 34px 70px;max-width:1480px;width:100%}
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px;gap:16px;flex-wrap:wrap}
+.page-head .title{font-family:'Poppins';font-size:27px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.page-head .sub{font-size:13px;color:var(--text-2);margin-top:5px}
+.breadcrumbs{font-size:12px;color:var(--text-2);margin-bottom:12px;font-weight:600}
+.breadcrumbs a{color:var(--primary-dark)}
+.breadcrumbs .sep{margin:0 8px;color:var(--text-3)}
+
+/* screen panels */
+.screen{display:none;animation:fade .35s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ── Cards / glossy ── */
+.card{background:var(--card);border:1px solid var(--border-2);border-radius:18px;padding:20px;box-shadow:var(--shadow-sm);position:relative;transition:.2s}
+.card.gloss::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.5),transparent 40%);pointer-events:none;mix-blend-mode:overlay}
+.card.hover:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--border)}
+.card-pad-lg{padding:26px}
+
+.hero-card{
+  background:linear-gradient(135deg,#1A0A0C 0%,#2A0E13 50%,#3D1520 100%);
+  color:#fff;border-radius:22px;padding:30px;position:relative;overflow:hidden;
+  box-shadow:0 24px 60px rgba(42,14,19,.24),0 6px 16px rgba(42,14,19,.12);margin-bottom:22px
+}
+.hero-card::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 70% at 100% 0%,rgba(196,149,96,.4),transparent 55%)}
+.hero-card::after{content:"";position:absolute;right:-40px;bottom:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(196,149,96,.18),transparent 70%)}
+.hero-card>*{position:relative;z-index:1}
+.hero-card .greet{font-size:13px;opacity:.7;letter-spacing:1px;font-weight:600}
+.hero-card .name{font-family:'Poppins';font-size:30px;font-weight:800;margin-top:4px;display:flex;align-items:center;gap:8px}
+.hero-card .tagline{opacity:.8;margin-top:8px;max-width:480px;line-height:1.5}
+.hero-illu{position:absolute;right:30px;top:50%;transform:translateY(-50%);font-size:88px;opacity:.85;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35));z-index:1}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px;margin-top:20px}
+.stat-cell{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:15px 17px;backdrop-filter:blur(8px)}
+.stat-cell .label{font-size:11px;letter-spacing:1px;opacity:.7;font-weight:600}
+.stat-cell .value{font-family:'Poppins';font-size:25px;font-weight:800;margin-top:4px}
+
+/* metric cards (light) */
+.metric-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.metric-card{
+  position:relative;display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:18px;
+  background:var(--card);border:1px solid var(--border-2);box-shadow:var(--shadow-sm);transition:.18s;overflow:hidden
+}
+.metric-card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.6),transparent 35%);pointer-events:none}
+.metric-card:hover{transform:translateY(-3px);border-color:var(--primary);box-shadow:var(--shadow-md)}
+.metric-card .mc-top{display:flex;align-items:center;justify-content:space-between}
+.mc-icon{
+  width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 12px rgba(42,14,19,.08)
+}
+.mc-label{font-size:12px;font-weight:600;color:var(--text-3);letter-spacing:.3px}
+.mc-value{font-family:'Poppins';font-size:30px;font-weight:900;letter-spacing:-.02em}
+.mc-note{font-size:12px;color:var(--text-2);font-weight:600}
+.i-violet{background:linear-gradient(135deg,#EDE9FE,#DDD6FE);color:#6D28D9}
+.i-green{background:linear-gradient(135deg,#DCFCE7,#BBF7D0);color:#15803D}
+.i-amber{background:linear-gradient(135deg,#FEF3C7,#FDE68A);color:#B45309}
+.i-blue{background:linear-gradient(135deg,#DBEAFE,#BFDBFE);color:#1D4ED8}
+.i-rose{background:linear-gradient(135deg,#FFE4E6,#FECDD3);color:#BE123C}
+.i-gold{background:linear-gradient(135deg,var(--primary-light),#F5E0C0);color:var(--primary-dark)}
+
+.section{margin-top:26px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:14px}
+.section-head h2{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.section-head .see-all{font-size:12px;font-weight:700;color:var(--primary-dark);cursor:pointer}
+.section-head .see-all:hover{text-decoration:underline}
+
+.grid{display:grid;gap:16px}
+.grid-2{grid-template-columns:1fr 1fr;gap:20px}
+.grid-2-3{grid-template-columns:1.6fr 1fr;gap:20px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-auto{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+@media(max-width:1000px){.grid-2,.grid-2-3,.grid-3{grid-template-columns:1fr}}
+
+/* continue-learning card */
+.cl-card{background:var(--card);border:1px solid var(--border-2);border-radius:18px;padding:16px;display:flex;gap:16px;box-shadow:var(--shadow-sm);transition:.18s}
+.cl-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.cl-thumb{width:120px;height:96px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:40px;position:relative;color:#fff;box-shadow:0 6px 16px rgba(42,14,19,.15)}
+.cl-thumb .time{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;display:flex;align-items:center;gap:3px}
+.cl-body{flex:1;min-width:0}
+.cl-body .tag{display:inline-block;font-size:10px;font-weight:700;color:#6D28D9;background:#EDE9FE;padding:3px 9px;border-radius:999px;margin-bottom:6px}
+.cl-body .t{font-size:15px;font-weight:800;line-height:1.3}
+.cl-body .ch{font-size:12px;color:var(--text-2);margin-top:3px}
+.cl-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;border-top:1px solid var(--border-2);padding-top:11px}
+.cl-foot .meta{font-size:11px;color:var(--text-3);font-weight:600}
+.pct{font-family:'Poppins';font-weight:800;font-size:14px}
+
+/* subject card */
+.subject-card{background:var(--card);border:1px solid var(--border-2);border-radius:18px;padding:18px;box-shadow:var(--shadow-sm);transition:.2s}
+.subject-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--primary)}
+.subject-card .sc-head{display:flex;align-items:center;gap:13px}
+.subject-card .sc-icon{width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:27px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 12px rgba(42,14,19,.08)}
+.subject-card .sc-name{font-size:16px;font-weight:800}
+.subject-card .sc-grade{font-size:11px;color:var(--text-3);font-weight:700;letter-spacing:.4px}
+.subject-card .sc-pct{font-family:'Poppins';font-weight:800;font-size:17px;margin-left:auto;text-align:right}
+.subject-card .sc-pct small{display:block;font-size:10px;color:var(--text-3);font-weight:600}
+.subject-card .sc-stats{display:flex;gap:18px;margin-top:14px;border-top:1px solid var(--border-2);padding-top:12px}
+.subject-card .sc-stat{font-size:12px;color:var(--text-2);font-weight:600;display:flex;align-items:center;gap:6px}
+
+.progress-wrap{width:100%;height:7px;background:var(--bg-2);border-radius:999px;overflow:hidden;margin-top:12px}
+.progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--primary),var(--primary-dark));box-shadow:0 0 8px rgba(196,149,96,.4)}
+.pf-violet{background:linear-gradient(90deg,#8B5CF6,#6D28D9);box-shadow:0 0 8px rgba(139,92,246,.4)}
+.pf-green{background:linear-gradient(90deg,#34D399,#15803D)}
+.pf-amber{background:linear-gradient(90deg,#FBBF24,#B45309)}
+.pf-blue{background:linear-gradient(90deg,#60A5FA,#1D4ED8)}
+.pf-rose{background:linear-gradient(90deg,#FB7185,#BE123C)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer;border:none;min-height:42px;font-family:inherit;transition:.15s;position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 50%);pointer-events:none}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(135deg,#D8A86C,var(--primary));color:var(--brand);box-shadow:0 6px 16px rgba(196,149,96,.4)}
+.btn-primary:hover{background:linear-gradient(135deg,var(--primary),var(--primary-dark))}
+.btn-brand{background:linear-gradient(135deg,var(--brand-lift),var(--brand));color:var(--primary);box-shadow:0 6px 16px rgba(42,14,19,.25)}
+.btn-brand:hover{filter:brightness(1.12)}
+.btn-outline{background:#fff;color:var(--brand);border:1.5px solid var(--primary)}
+.btn-outline:hover{background:var(--primary-light)}
+.btn-ghost{background:var(--bg-2);color:var(--text)}
+.btn-ghost:hover{background:var(--border-2)}
+.btn-sm{padding:8px 14px;font-size:12px;min-height:36px;border-radius:9px}
+.btn-block{width:100%}
+
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.2px}
+.pill-green{background:var(--success-light);color:var(--success)}
+.pill-amber{background:var(--warning-light);color:var(--warning)}
+.pill-rose{background:var(--danger-light);color:var(--danger)}
+.pill-violet{background:#EDE9FE;color:#6D28D9}
+.pill-gray{background:var(--bg-2);color:var(--text-2)}
+.pill-new{background:linear-gradient(135deg,#A78BFA,#7C3AED);color:#fff}
+
+/* list rows */
+.row-card{display:flex;align-items:center;gap:15px;padding:16px 18px;background:var(--card);border:1px solid var(--border-2);border-radius:16px;box-shadow:var(--shadow-sm);transition:.16s;margin-bottom:14px;position:relative;overflow:hidden}
+.row-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.row-card .stripe{position:absolute;left:0;top:0;bottom:0;width:4px}
+.row-icon{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:25px;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.row-body{flex:1;min-width:0}
+.row-body .t{font-size:15px;font-weight:800}
+.row-body .m{font-size:12px;color:var(--text-2);margin-top:4px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.row-body .d{font-size:13px;color:var(--text-2);margin-top:7px}
+
+/* quiz cards grid */
+.quiz-card{background:var(--card);border:1px solid var(--border-2);border-radius:18px;padding:18px;box-shadow:var(--shadow-sm);transition:.18s;position:relative}
+.quiz-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.quiz-card.feature{background:linear-gradient(160deg,#F6EEFB,#fff);border-color:#D8B4FE}
+.quiz-card .qc-head{display:flex;align-items:flex-start;gap:12px}
+.quiz-card .qc-icon{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.quiz-card .qc-t{font-size:14px;font-weight:800;line-height:1.3}
+.quiz-card .qc-s{font-size:11px;color:var(--text-3);font-weight:600;margin-top:3px}
+.quiz-card .qc-meta{display:flex;gap:14px;margin:14px 0;font-size:12px;color:var(--text-2);font-weight:600;flex-wrap:wrap}
+.quiz-card .qc-foot{display:flex;align-items:center;justify-content:space-between}
+.xp-tag{font-family:'Poppins';font-weight:800;font-size:13px;color:var(--primary-dark)}
+
+/* result hero ring */
+.result-hero{background:linear-gradient(135deg,#1A0A0C,#3D1520);color:#fff;padding:30px;border-radius:22px;margin-bottom:22px;display:flex;align-items:center;gap:34px;flex-wrap:wrap;position:relative;overflow:hidden}
+.result-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 50% 0%,rgba(196,149,96,.25),transparent 60%)}
+.result-hero>*{position:relative;z-index:1}
+.ring{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  background:conic-gradient(#34D399 0 40%,rgba(255,255,255,.12) 40% 100%);
+  box-shadow:0 0 40px rgba(52,211,153,.3)}
+.ring .inner{width:118px;height:118px;border-radius:50%;background:#22090E;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .sc{font-family:'Poppins';font-size:40px;font-weight:900;line-height:1}
+.ring .sc small{font-size:18px;opacity:.6}
+.ring .lb{font-size:10px;letter-spacing:2px;opacity:.65;margin-bottom:4px}
+.res-stat{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.res-stat .ri{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.res-stat .rv{font-family:'Poppins';font-size:20px;font-weight:800}
+.res-stat .rl{font-size:12px;opacity:.7}
+
+/* answer review */
+.ans-q{background:var(--card);border:1px solid var(--border-2);border-radius:18px;padding:22px;box-shadow:var(--shadow-sm);margin-bottom:16px}
+.opt{display:flex;align-items:center;gap:13px;padding:14px 16px;border:1.5px solid var(--border);border-radius:12px;margin-bottom:10px;background:#fff}
+.opt .k{font-weight:800;color:var(--primary-dark);width:18px}
+.opt.correct{border-color:#86EFAC;background:var(--success-light)}
+.opt .badge-correct{margin-left:auto;font-size:12px;font-weight:800;color:var(--success)}
+.explain{background:var(--success-light);border:1px solid #BBF7D0;border-radius:12px;padding:14px 16px;font-size:13px;color:var(--text-2)}
+.explain b{color:var(--success)}
+
+/* chat */
+.chat-shell{display:grid;grid-template-columns:340px 1fr;gap:18px;height:calc(100vh - 200px);min-height:520px}
+@media(max-width:1000px){.chat-shell{grid-template-columns:1fr}}
+.chat-list{background:var(--card);border:1px solid var(--border-2);border-radius:18px;padding:16px;overflow-y:auto;box-shadow:var(--shadow-sm)}
+.chat-search{width:100%;padding:11px 14px;border-radius:11px;border:1px solid var(--border);background:var(--bg);font-size:13px;font-family:inherit;margin-bottom:14px}
+.chat-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:13px;cursor:pointer;transition:.15s;margin-bottom:6px}
+.chat-item:hover,.chat-item.active{background:var(--primary-light)}
+.chat-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex-shrink:0}
+.chat-item .ci-name{font-size:14px;font-weight:700}
+.chat-item .ci-last{font-size:12px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-item .ci-time{font-size:10px;color:var(--text-3);margin-left:auto;flex-shrink:0}
+.chat-main{background:var(--card);border:1px solid var(--border-2);border-radius:18px;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);overflow:hidden}
+.chat-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border-2)}
+.chat-body{flex:1;padding:24px;overflow-y:auto;background:linear-gradient(180deg,var(--bg),var(--bg-2));display:flex;flex-direction:column;gap:14px}
+.bubble{max-width:70%;padding:13px 16px;border-radius:16px;font-size:14px;line-height:1.5}
+.bubble.them{background:#fff;border:1px solid var(--border-2);border-bottom-left-radius:4px;color:var(--text)}
+.bubble.me{align-self:flex-end;background:linear-gradient(135deg,#FBD9E3,#F8C6D4);border-bottom-right-radius:4px;color:#5A1020}
+.bubble .ts{font-size:10px;opacity:.6;margin-top:6px;text-align:right}
+.chat-input{display:flex;align-items:center;gap:12px;padding:16px 20px;border-top:1px solid var(--border-2)}
+.chat-input input{flex:1;padding:13px 16px;border-radius:12px;border:1px solid var(--border);background:var(--bg);font-size:14px;font-family:inherit}
+.send-btn{width:46px;height:46px;border-radius:50%;border:none;background:linear-gradient(135deg,#D8A86C,var(--primary));color:var(--brand);font-size:18px;cursor:pointer;flex-shrink:0;box-shadow:0 6px 16px rgba(196,149,96,.4)}
+
+/* AI assistant layout */
+.ai-shell{display:grid;grid-template-columns:330px 1fr;gap:18px}
+@media(max-width:1100px){.ai-shell{grid-template-columns:1fr}}
+.ai-start{background:linear-gradient(160deg,#fff,var(--bg-2));border:1px solid var(--border-2);border-radius:18px;padding:20px;box-shadow:var(--shadow-sm);margin-bottom:16px}
+.ai-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.ai-chip{display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 4px;border-radius:12px;background:#fff;border:1px solid var(--border-2);font-size:10px;font-weight:700;color:var(--text-2);cursor:pointer;transition:.15s}
+.ai-chip:hover{border-color:var(--primary);transform:translateY(-2px)}
+.ai-chip .e{font-size:18px}
+.conv-item{display:flex;align-items:center;gap:11px;padding:12px;border-radius:13px;cursor:pointer;transition:.15s}
+.conv-item:hover,.conv-item.active{background:var(--primary-light)}
+.conv-ico{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ai-main{background:var(--card);border:1px solid var(--border-2);border-radius:18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-height:560px}
+.ai-msg{display:flex;gap:14px;margin-bottom:20px}
+.ai-bot-ava{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--brand-lift),var(--brand));display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.ai-bubble{background:var(--bg);border:1px solid var(--border-2);border-radius:16px;padding:16px 18px;font-size:14px;line-height:1.6}
+.ai-step{display:flex;gap:10px;margin:8px 0}
+.ai-step .n{font-weight:800;color:var(--primary-dark)}
+.suggest-card{background:var(--bg-2);border:1px solid var(--border-2);border-radius:14px;padding:14px}
+.suggest-item{display:flex;align-items:center;gap:10px;padding:11px 12px;background:#fff;border:1px solid var(--border-2);border-radius:11px;margin-bottom:8px;font-size:12px;font-weight:600;cursor:pointer;transition:.15s}
+.suggest-item:hover{border-color:var(--primary);transform:translateX(3px)}
+
+/* tables */
+.tbl-wrap{background:var(--card);border:1px solid var(--border-2);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm)}
+table{width:100%;border-collapse:collapse}
+thead th{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--text-3);font-weight:700;text-align:left;padding:15px 20px;background:var(--bg-2);border-bottom:1px solid var(--border-2)}
+tbody td{padding:15px 20px;font-size:13px;border-bottom:1px solid var(--border-2)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--bg)}
+.u-cell{display:flex;align-items:center;gap:12px}
+.u-ava{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:13px;flex-shrink:0}
+
+/* settings */
+.toggle{width:44px;height:26px;border-radius:999px;background:var(--border);position:relative;cursor:pointer;transition:.2s;flex-shrink:0}
+.toggle.on{background:linear-gradient(135deg,#D8A86C,var(--primary))}
+.toggle .knob{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.toggle.on .knob{left:21px}
+.set-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--border-2)}
+.set-row:last-child{border-bottom:none}
+.set-row .sr-t{font-size:14px;font-weight:700}
+.set-row .sr-s{font-size:12px;color:var(--text-3);margin-top:2px}
+.lang-tabs{display:flex;gap:8px;background:var(--bg-2);padding:6px;border-radius:14px}
+.lang-tab{flex:1;text-align:center;padding:14px;border-radius:11px;cursor:pointer;font-weight:700;font-size:14px;transition:.15s}
+.lang-tab.active{background:linear-gradient(135deg,var(--brand-lift),var(--brand));color:var(--primary);box-shadow:0 4px 12px rgba(42,14,19,.2)}
+.theme-opt{flex:1;text-align:center;padding:18px 10px;border-radius:14px;border:2px solid var(--border-2);cursor:pointer;transition:.15s;font-size:12px;font-weight:700}
+.theme-opt.active{border-color:var(--primary);background:var(--primary-light)}
+.theme-opt .te{font-size:24px;display:block;margin-bottom:6px}
+
+/* tabs/filters */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filter-chip{padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;background:var(--card);border:1px solid var(--border-2);color:var(--text-2);transition:.15s}
+.filter-chip:hover{border-color:var(--primary)}
+.filter-chip.active{background:linear-gradient(135deg,#EDE9FE,#DDD6FE);color:#6D28D9;border-color:transparent}
+.seg{display:inline-flex;background:var(--bg-2);border-radius:12px;padding:5px}
+.seg button{border:none;background:transparent;padding:9px 18px;border-radius:9px;font-size:13px;font-weight:700;color:var(--text-2);cursor:pointer;font-family:inherit}
+.seg button.active{background:#fff;color:var(--text);box-shadow:var(--shadow-sm)}
+
+/* quick actions */
+.qa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.qa-grid{grid-template-columns:repeat(2,1fr)}}
+.qa-card{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--border-2);box-shadow:var(--shadow-sm);cursor:pointer;transition:.16s}
+.qa-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--primary)}
+.qa-ico{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.qa-t{font-size:14px;font-weight:800}
+.qa-s{font-size:12px;color:var(--text-2)}
+
+/* misc */
+.empty{text-align:center;padding:50px 20px;background:linear-gradient(160deg,#fff,var(--bg-2));border:1px dashed var(--border);border-radius:18px}
+.empty .e{font-size:54px;margin-bottom:12px}
+.empty .t{font-size:16px;font-weight:800}
+.empty .s{font-size:13px;color:var(--text-2);margin-top:6px}
+.banner{display:flex;align-items:center;gap:18px;padding:20px 24px;border-radius:18px;background:linear-gradient(135deg,#FFF8ED,var(--primary-light));border:1px solid var(--border);margin-top:24px}
+.banner .be{font-size:40px}
+.banner .bt{font-size:16px;font-weight:800}
+.banner .bs{font-size:13px;color:var(--text-2);margin-top:3px}
+.notif-float{position:absolute;top:0;right:0}
+.icon-btn{width:46px;height:46px;border-radius:14px;background:#fff;border:1px solid var(--border-2);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:var(--shadow-sm);position:relative}
+.icon-btn .dot{position:absolute;top:10px;right:11px;width:9px;height:9px;border-radius:50%;background:var(--danger);border:2px solid #fff}
+.flex{display:flex}.items-center{align-items:center}.gap{gap:12px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.mt{margin-top:16px}.mt-s{margin-top:8px}
+.avatar-lg{width:90px;height:90px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Poppins';font-weight:800;font-size:34px;color:#fff;flex-shrink:0;box-shadow:0 0 0 5px rgba(196,149,96,.2)}
+
+/* profile hero */
+.profile-hero{background:linear-gradient(135deg,#2A0E13,#52202E);color:#fff;border-radius:22px;padding:30px;display:flex;align-items:center;gap:24px;position:relative;overflow:hidden;margin-bottom:22px}
+.profile-hero::before{content:"";position:absolute;right:-30px;top:-30px;width:280px;height:280px;background:radial-gradient(circle,rgba(196,149,96,.22),transparent 65%)}
+.profile-hero>*{position:relative;z-index:1}
+.profile-hero .ph-name{font-family:'Poppins';font-size:28px;font-weight:800;margin-top:6px}
+.profile-hero .ph-mail{opacity:.7;font-size:14px;margin-top:4px}
+.profile-hero .ph-school{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:rgba(196,149,96,.18);border:1px solid rgba(196,149,96,.3);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600}
+
+@media(max-width:760px){.app-shell.active{grid-template-columns:1fr}.sidebar{position:static;height:auto}.qa-grid{grid-template-columns:1fr}.role-tab span{display:none}}
+.foot-note{text-align:center;font-size:12px;color:var(--text-3);padding:24px;margin-top:30px;border-top:1px solid var(--border-2)}
+</style>
+</head>
+<body>
+
+<!-- ░░ TOP ROLE SWITCHER ░░ -->
+<div class="topbar">
+  <div class="brand">
+    <div class="mark">🧠</div>
+    <div><div class="t">Bodhira</div><div class="s">LMS · WEB</div></div>
+  </div>
+  <div class="role-tabs">
+    <button class="role-tab active" data-role="student" onclick="setRole('student')">🎓 <span>Student</span></button>
+    <button class="role-tab" data-role="teacher" onclick="setRole('teacher')">📚 <span>Teacher</span></button>
+    <button class="role-tab" data-role="parent" onclick="setRole('parent')">👨‍👩‍👧 <span>Parent</span></button>
+    <button class="role-tab" data-role="admin" onclick="setRole('admin')">🏫 <span>Admin</span></button>
+  </div>
+  <div class="spacer"></div>
+  <span class="hint">Click sidebar items to switch screens →</span>
+  <span class="gloss-pill">Enterprise UI Kit</span>
+</div>
+
+<!-- ════════════════════ STUDENT ════════════════════ -->
+<div class="app-shell active" data-shell="student">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><div class="mark">🧠</div><div><div class="title">Bodhira</div><div class="sub">LMS</div></div></div>
+    <div class="nav-group">
+      <div class="label">LEARN</div>
+      <div class="nav-link active" onclick="go('student','s-dash',this)"><span class="ico">🏠</span> Dashboard</div>
+      <div class="nav-link" onclick="go('student','s-subjects',this)"><span class="ico">📚</span> Subjects</div>
+      <div class="nav-link" onclick="go('student','s-quiz',this)"><span class="ico">✏️</span> Quizzes</div>
+      <div class="nav-link" onclick="go('student','s-assign',this)"><span class="ico">📄</span> Assignments</div>
+      <div class="nav-link" onclick="go('student','s-ai',this)"><span class="ico">🤖</span> AI Doubt Solver</div>
+      <div class="nav-link" onclick="go('student','s-live',this)"><span class="ico">📹</span> Live Classes</div>
+    </div>
+    <div class="nav-group">
+      <div class="label">ACCOUNT</div>
+      <div class="nav-link" onclick="go('student','s-profile',this)"><span class="ico">👤</span> Profile</div>
+      <div class="nav-link" onclick="go('student','s-settings',this)"><span class="ico">⚙️</span> Settings</div>
+    </div>
+    <div class="sidebar-user">
+      <div class="top">
+        <div class="avatar">R</div>
+        <div><div class="name">Rahul Verma</div><div class="role">Student · Level 4</div></div>
+      </div>
+      <div class="lvlbar">
+        <div class="xpline"><span>⭐ 280 XP</span><span>280 / 350</span></div>
+        <div class="track"><div class="fill" style="width:80%"></div></div>
+      </div>
+      <button class="logout-btn">⎋ Logout</button>
+    </div>
+  </aside>
+  <main class="main">
+
+    <!-- Student Dashboard -->
+    <section class="screen active" data-screen="s-dash">
+      <div class="notif-float"><button class="icon-btn">🔔<span class="dot"></span></button></div>
+      <div class="section-head"><h2>Continue Learning</h2><span class="see-all">See all →</span></div>
+      <div class="grid grid-2">
+        <div class="cl-card">
+          <div class="cl-thumb" style="background:linear-gradient(135deg,#7C3AED,#A78BFA)">🧮<span class="time">▶ 12:45</span></div>
+          <div class="cl-body">
+            <span class="tag">Mathematics</span>
+            <div class="t">1.3 Operations on Real Numbers</div>
+            <div class="ch">Chapter 1: Number Systems</div>
+            <div class="cl-foot"><span class="meta">⏱ 12 mins left · Lesson 3 of 8</span><span class="pct" style="color:#C42020">60%</span></div>
+            <div class="progress-wrap"><div class="progress-fill pf-violet" style="width:60%"></div></div>
+            <button class="btn btn-outline btn-sm" style="margin-top:12px">Continue →</button>
+          </div>
+        </div>
+        <div class="cl-card">
+          <div class="cl-thumb" style="background:linear-gradient(135deg,#1E3A8A,#3B82F6)">📈<span class="time">▶ 08:30</span></div>
+          <div class="cl-body">
+            <span class="tag">Mathematics</span>
+            <div class="t">1.2 Irrational Numbers on the Number Line</div>
+            <div class="ch">Chapter 1: Number Systems</div>
+            <div class="cl-foot"><span class="meta">⏱ 8 mins left · Lesson 2 of 8</span><span class="pct" style="color:#C42020">30%</span></div>
+            <div class="progress-wrap"><div class="progress-fill pf-violet" style="width:30%"></div></div>
+            <button class="btn btn-outline btn-sm" style="margin-top:12px">Continue →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h2>Your Subjects</h2><span class="see-all">See all →</span></div>
+        <div class="grid grid-3">
+          <div class="subject-card"><div class="sc-head"><div class="sc-icon i-blue">📐</div><div><div class="sc-name">Mathematics</div><div class="sc-grade">GRADE 9</div></div><div class="sc-pct" style="color:#6D28D9">75%<small>Complete</small></div></div><div class="progress-wrap"><div class="progress-fill pf-violet" style="width:75%"></div></div><div class="sc-stats"><span class="sc-stat">🎬 24 Videos</span><span class="sc-stat">📋 6 Assign</span><span class="sc-stat">📝 3 Tests</span></div></div>
+          <div class="subject-card"><div class="sc-head"><div class="sc-icon i-green">🧪</div><div><div class="sc-name">Science</div><div class="sc-grade">GRADE 9</div></div><div class="sc-pct" style="color:#15803D">60%<small>Complete</small></div></div><div class="progress-wrap"><div class="progress-fill pf-green" style="width:60%"></div></div><div class="sc-stats"><span class="sc-stat">🎬 18 Videos</span><span class="sc-stat">📋 5 Assign</span><span class="sc-stat">📝 2 Tests</span></div></div>
+          <div class="subject-card"><div class="sc-head"><div class="sc-icon i-amber">📖</div><div><div class="sc-name">English</div><div class="sc-grade">GRADE 9</div></div><div class="sc-pct" style="color:#B45309">80%<small>Complete</small></div></div><div class="progress-wrap"><div class="progress-fill pf-amber" style="width:80%"></div></div><div class="sc-stats"><span class="sc-stat">🎬 20 Videos</span><span class="sc-stat">📋 7 Assign</span><span class="sc-stat">📝 4 Tests</span></div></div>
+          <div class="subject-card"><div class="sc-head"><div class="sc-icon i-rose">🌍</div><div><div class="sc-name">Social Studies</div><div class="sc-grade">GRADE 9</div></div><div class="sc-pct" style="color:#BE123C">50%<small>Complete</small></div></div><div class="progress-wrap"><div class="progress-fill pf-amber" style="width:50%"></div></div><div class="sc-stats"><span class="sc-stat">🎬 16 Videos</span><span class="sc-stat">📋 4 Assign</span><span class="sc-stat">📝 2 Tests</span></div></div>
+          <div class="subject-card"><div class="sc-head"><div class="sc-icon i-violet">💻</div><div><div class="sc-name">Computer Science</div><div class="sc-grade">GRADE 9</div></div><div class="sc-pct" style="color:#6D28D9">65%<small>Complete</small></div></div><div class="progress-wrap"><div class="progress-fill pf-violet" style="width:65%"></div></div><div class="sc-stats"><span class="sc-stat">🎬 22 Videos</span><span class="sc-stat">📋 6 Assign</span><span class="sc-stat">📝 3 Tests</span></div></div>
+          <div class="subject-card"><div class="sc-head"><div class="sc-icon i-blue">💬</div><div><div class="sc-name">Communication</div><div class="sc-grade">GRADE 9</div></div><div class="sc-pct" style="color:#1D4ED8">40%<small>Complete</small></div></div><div class="progress-wrap"><div class="progress-fill pf-blue" style="width:40%"></div></div><div class="sc-stats"><span class="sc-stat">🎬 12 Videos</span><span class="sc-stat">📋 3 Assign</span><span class="sc-stat">📝 1 Test</span></div></div>
+        </div>
+      </div>
+
+      <div class="banner">
+        <span class="be">🏆</span>
+        <div style="flex:1"><div class="bt">Keep going, Rahul! 🚀</div><div class="bs">Complete 2 more lessons to earn 50 XP and level up!</div><div class="progress-wrap" style="max-width:380px"><div class="progress-fill pf-violet" style="width:50%"></div></div></div>
+        <button class="btn btn-brand">⭐ View Achievements</button>
+      </div>
+    </section>
+
+    <!-- Student Subjects -->
+    <section class="screen" data-screen="s-subjects">
+      <div class="page-head"><div><div class="title">📚 Subjects</div><div class="sub">Browse your enrolled subjects and jump back into any chapter.</div></div></div>
+      <div class="grid grid-3">
+        <div class="subject-card"><div class="sc-head"><div class="sc-icon i-blue">📐</div><div><div class="sc-name">Mathematics</div><div class="sc-grade">GRADE 9 · 15/20 LESSONS</div></div><div class="sc-pct" style="color:#6D28D9">75%</div></div><div class="progress-wrap"><div class="progress-fill pf-violet" style="width:75%"></div></div><button class="btn btn-outline btn-sm btn-block mt">Resume</button></div>
+        <div class="subject-card"><div class="sc-head"><div class="sc-icon i-green">🧪</div><div><div class="sc-name">Science</div><div class="sc-grade">GRADE 9 · 12/20 LESSONS</div></div><div class="sc-pct" style="color:#15803D">60%</div></div><div class="progress-wrap"><div class="progress-fill pf-green" style="width:60%"></div></div><button class="btn btn-outline btn-sm btn-block mt">Resume</button></div>
+        <div class="subject-card"><div class="sc-head"><div class="sc-icon i-amber">📖</div><div><div class="sc-name">English</div><div class="sc-grade">GRADE 9 · 16/20 LESSONS</div></div><div class="sc-pct" style="color:#B45309">80%</div></div><div class="progress-wrap"><div class="progress-fill pf-amber" style="width:80%"></div></div><button class="btn btn-outline btn-sm btn-block mt">Resume</button></div>
+        <div class="subject-card"><div class="sc-head"><div class="sc-icon i-rose">🌍</div><div><div class="sc-name">Social Studies</div><div class="sc-grade">GRADE 9 · 10/20 LESSONS</div></div><div class="sc-pct" style="color:#BE123C">50%</div></div><div class="progress-wrap"><div class="progress-fill pf-amber" style="width:50%"></div></div><button class="btn btn-outline btn-sm btn-block mt">Resume</button></div>
+        <div class="subject-card"><div class="sc-head"><div class="sc-icon i-violet">💻</div><div><div class="sc-name">Computer Science</div><div class="sc-grade">GRADE 9 · 13/20 LESSONS</div></div><div class="sc-pct" style="color:#6D28D9">65%</div></div><div class="progress-wrap"><div class="progress-fill pf-violet" style="width:65%"></div></div><button class="btn btn-outline btn-sm btn-block mt">Resume</button></div>
+        <div class="subject-card"><div class="sc-head"><div class="sc-icon i-blue">💬</div><div><div class="sc-name">Communication</div><div class="sc-grade">GRADE 9 · 8/20 LESSONS</div></div><div class="sc-pct" style="color:#1D4ED8">40%</div></div><div class="progress-wrap"><div class="progress-fill pf-blue" style="width:40%"></div></div><button class="btn btn-outline btn-sm btn-block mt">Resume</button></div>
+      </div>
+    </section>
+
+    <!-- Student Quizzes -->
+    <section class="screen" data-screen="s-quiz">
+      <div class="notif-float"><button class="icon-btn">🔔<span class="dot"></span></button></div>
+      <div class="page-head"><div><div class="title">✏️ Quizzes</div><div class="sub">Test your understanding and earn XP.</div></div></div>
+      <div class="metric-grid" style="margin-bottom:22px">
+        <div class="metric-card"><div class="mc-top"><div class="mc-icon i-violet">📋</div></div><div class="mc-label">Total Quizzes · Available</div><div class="mc-value">24</div></div>
+        <div class="metric-card"><div class="mc-top"><div class="mc-icon i-green">✅</div></div><div class="mc-label">Attempts · Completed</div><div class="mc-value">8</div></div>
+        <div class="metric-card"><div class="mc-top"><div class="mc-icon i-amber">⭐</div></div><div class="mc-label">Average Score</div><div class="mc-value">78%</div></div>
+        <div class="metric-card"><div class="mc-top"><div class="mc-icon i-blue">💎</div></div><div class="mc-label">XP Earned</div><div class="mc-value">280</div></div>
+      </div>
+      <div class="filter-bar">
+        <span class="filter-chip active">🎯 All Quizzes</span>
+        <span class="filter-chip">Social Studies</span>
+        <span class="filter-chip">Computer Science</span>
+        <span class="filter-chip">Science</span>
+      </div>
+      <div class="grid grid-3">
+        <div class="quiz-card feature"><span class="pill pill-new" style="position:absolute;top:16px;right:16px">New</span><div class="qc-head"><div class="qc-icon i-violet">✏️</div><div><div class="qc-t">Quiz · Chapter 1: India — Size & Location</div><div class="qc-s">Social Studies · Chapter 1</div></div></div><div class="qc-meta"><span>❓ 5 Questions</span><span>⏱ 10 min</span><span>🔖 10 Marks</span></div><div class="qc-foot"><button class="btn btn-primary btn-sm" onclick="go('student','s-result',null,'s-quiz')">Start Quiz →</button><span class="xp-tag">+10 XP</span></div></div>
+        <div class="quiz-card"><div class="qc-head"><div class="qc-icon i-rose">✏️</div><div><div class="qc-t">Quiz · Chapter 2: The French Revolution</div><div class="qc-s">Social Studies · Chapter 2</div></div></div><div class="qc-meta"><span>❓ 5 Questions</span><span>⏱ 10 min</span><span>🔖 10 Marks</span></div><div class="qc-foot"><button class="btn btn-outline btn-sm">Start Quiz →</button><span class="xp-tag">+10 XP</span></div></div>
+        <div class="quiz-card"><div class="qc-head"><div class="qc-icon i-green">✏️</div><div><div class="qc-t">Quiz · Chapter 3: Democracy in the Contemporary World</div><div class="qc-s">Social Studies · Chapter 3</div></div></div><div class="qc-meta"><span>❓ 5 Questions</span><span>⏱ 10 min</span><span>🔖 10 Marks</span></div><div class="qc-foot"><button class="btn btn-outline btn-sm">Start Quiz →</button><span class="xp-tag">+10 XP</span></div></div>
+        <div class="quiz-card"><div class="qc-head"><div class="qc-icon i-blue">✏️</div><div><div class="qc-t">Quiz · Chapter 1: Introduction to Computers</div><div class="qc-s">Computer Science · Chapter 1</div></div></div><div class="qc-meta"><span>❓ 5 Questions</span><span>⏱ 10 min</span><span>🔖 10 Marks</span></div><div class="qc-foot"><button class="btn btn-outline btn-sm">Start Quiz →</button><span class="xp-tag">+10 XP</span></div></div>
+        <div class="quiz-card"><div class="qc-head"><div class="qc-icon i-amber">✏️</div><div><div class="qc-t">Quiz · Chapter 2: Data Representation</div><div class="qc-s">Computer Science · Chapter 2</div></div></div><div class="qc-meta"><span>❓ 5 Questions</span><span>⏱ 10 min</span><span>🔖 10 Marks</span></div><div class="qc-foot"><button class="btn btn-outline btn-sm">Start Quiz →</button><span class="xp-tag">+10 XP</span></div></div>
+        <div class="quiz-card"><div class="qc-head"><div class="qc-icon i-violet">✏️</div><div><div class="qc-t">Quiz · Chapter 3: Algorithms & Flowcharts</div><div class="qc-s">Computer Science · Chapter 3</div></div></div><div class="qc-meta"><span>❓ 5 Questions</span><span>⏱ 10 min</span><span>🔖 10 Marks</span></div><div class="qc-foot"><button class="btn btn-outline btn-sm">Start Quiz →</button><span class="xp-tag">+10 XP</span></div></div>
+      </div>
+    </section>
+
+    <!-- Student Quiz Result -->
+    <section class="screen" data-screen="s-result">
+      <div class="breadcrumbs"><a onclick="go('student','s-quiz')">Quizzes</a><span class="sep">/</span><a>Chapter 1: India — Size & Location</a><span class="sep">/</span>Result</div>
+      <div class="result-hero">
+        <div class="ring"><div class="inner"><span class="lb">YOUR SCORE</span><span class="sc">4<small>/10</small></span></div></div>
+        <div style="flex:1;min-width:200px">
+          <div style="font-size:26px;font-weight:800;color:#86EFAC">🎉 Passed</div>
+          <div style="font-family:'Poppins';font-size:40px;font-weight:900">40%</div>
+          <div style="opacity:.7;font-size:13px">2 of 5 answered correctly · Social Studies</div>
+        </div>
+        <div style="min-width:200px">
+          <div class="res-stat"><div class="ri" style="background:rgba(52,211,153,.2)">✅</div><div><div class="rv">2 / 5</div><div class="rl">Correct Answers</div></div></div>
+          <div class="res-stat"><div class="ri" style="background:rgba(248,113,113,.2)">❌</div><div><div class="rv">3 / 5</div><div class="rl">Wrong Answers</div></div></div>
+          <div class="res-stat"><div class="ri" style="background:rgba(251,191,36,.2)">⏱</div><div><div class="rv">05:42 min</div><div class="rl">Time Taken</div></div></div>
+        </div>
+        <div style="text-align:center;min-width:140px"><div style="font-size:56px">🏅</div><div style="font-weight:800">Keep Going!</div><div style="font-size:12px;opacity:.7">Review your answers and improve.</div></div>
+      </div>
+      <div class="section-head"><h2>Question Breakdown</h2><span class="see-all" onclick="go('student','s-quiz')">Back to quizzes →</span></div>
+      <div class="ans-q">
+        <div style="font-size:11px;font-weight:800;color:var(--primary-dark);letter-spacing:1px">QUESTION 1 · ✅ CORRECT · 2/2</div>
+        <div style="font-size:16px;font-weight:800;margin:8px 0 16px">Sample question 1 for Chapter 1: India — Size & Location?</div>
+        <div class="opt"><span class="k">A.</span> Option A</div>
+        <div class="opt correct"><span class="k">B.</span> Option B <span class="badge-correct">✓ CORRECT</span></div>
+        <div class="opt"><span class="k">C.</span> Option C</div>
+        <div class="opt"><span class="k">D.</span> Option D</div>
+        <div class="explain"><b>💡 Explanation:</b> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</div>
+      </div>
+    </section>
+
+    <!-- Student Assignments -->
+    <section class="screen" data-screen="s-assign">
+      <div class="page-head"><div><div class="title">📄 Assignments</div><div class="sub">2 Total Assignments</div></div><div class="seg"><button class="active">All</button><button>Submitted</button><button>Pending</button><button>Overdue</button></div></div>
+      <div class="row-card"><div class="stripe" style="background:var(--danger)"></div><div class="row-icon i-rose">📝</div><div class="row-body"><div class="flex between items-center wrap"><div class="t">Chapter 1 Practice Sheet</div><span class="pill pill-green">✅ Submitted</span></div><div class="m"><span class="pill pill-rose">Mathematics</span><span>📅 Due Jun 9, 2026</span><span>⭐ 50 marks</span></div><div class="d">Practice questions from Chapter 1: Number Systems.</div><div class="flex between items-center mt"><span style="font-size:12px;color:var(--success);font-weight:600">✅ Submitted on Jun 6, 2026 at 10:30 AM</span><button class="btn btn-outline btn-sm">👁 View Submission →</button></div></div></div>
+      <div class="row-card"><div class="stripe" style="background:var(--warning)"></div><div class="row-icon i-amber">📝</div><div class="row-body"><div class="flex between items-center wrap"><div class="t">Polynomials Worksheet</div><span class="pill pill-amber">⏱ Pending</span></div><div class="m"><span class="pill pill-amber">Mathematics</span><span>📅 Due Jun 16, 2026</span><span>⭐ 30 marks</span></div><div class="d">Worksheet on operations with polynomials.</div><div class="flex between items-center mt"><span style="font-size:12px;color:var(--warning);font-weight:600">⏱ Pending submission · 5 days left</span><button class="btn btn-primary btn-sm">Start Assignment →</button></div></div></div>
+      <div class="banner"><span class="be">🧮</span><div style="flex:1"><div class="bt">Need help with your assignments?</div><div class="bs">Use AI Doubt Solver to get step-by-step help instantly.</div></div><button class="btn btn-brand" onclick="go('student','s-ai',document.querySelector('[data-shell=student] .nav-link:nth-child(6)'))">🤖 Ask AI Doubt Solver →</button></div>
+    </section>
+
+    <!-- Student AI Doubt Solver -->
+    <section class="screen" data-screen="s-ai">
+      <div class="page-head"><div><div class="title">🤖 AI Doubt Solver</div><div class="sub">Ask anything — concepts, problems, revision tips.</div></div></div>
+      <div class="ai-shell">
+        <div>
+          <div class="ai-start">
+            <div class="flex items-center gap"><div class="mc-icon i-gold">✨</div><div><div style="font-weight:800;font-size:15px">Start a New Learning Conversation</div><div style="font-size:12px;color:var(--text-3)">Ask anything about…</div></div></div>
+            <div class="ai-chips">
+              <div class="ai-chip"><span class="e">📖</span>Subjects</div>
+              <div class="ai-chip"><span class="e">📝</span>Assignments</div>
+              <div class="ai-chip"><span class="e">❓</span>Quizzes</div>
+              <div class="ai-chip"><span class="e">▶️</span>Lessons</div>
+            </div>
+            <button class="btn btn-brand btn-block">+ Start Chat</button>
+          </div>
+          <div class="card">
+            <div class="section-head"><h2 style="font-size:15px">Recent Conversations</h2><span class="see-all">View all ›</span></div>
+            <div class="conv-item active"><div class="conv-ico i-rose">🧮</div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700">'1.3 Operations on Real Numbers'…</div><div style="font-size:11px;color:var(--text-3)">2 messages · 10 mins ago</div></div></div>
+            <div class="conv-item"><div class="conv-ico i-amber">📐</div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700">Explain quadratic equations…</div><div style="font-size:11px;color:var(--text-3)">4 messages · 2 days ago</div></div></div>
+            <div class="conv-item"><div class="conv-ico i-violet">🧪</div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700">Help with photosynthesis process</div><div style="font-size:11px;color:var(--text-3)">3 messages · 3 days ago</div></div></div>
+            <div class="conv-item"><div class="conv-ico i-green">📄</div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700">Polynomials worksheet doubt</div><div style="font-size:11px;color:var(--text-3)">2 messages · 5 days ago</div></div></div>
+          </div>
+        </div>
+        <div class="ai-main">
+          <div style="padding:20px;border-bottom:1px solid var(--border-2)" class="flex items-center gap"><div class="ai-bot-ava">🤖</div><div><div style="font-weight:800;font-size:14px">I'm watching '1.3 Operations on Real Numbers'…</div><div style="font-size:12px;color:var(--text-3)">BODHIRA AI · 2 messages</div></div></div>
+          <div style="padding:24px;flex:1;display:flex;gap:18px">
+            <div style="flex:1">
+              <div style="margin-bottom:18px"><div class="bubble me" style="max-width:100%">I'm watching '1.3 Operations on Real Numbers' from Mathematics → Chapter 1. Can you explain the key concepts and help me understand this lesson?<div class="ts">17:33 ✓✓</div></div></div>
+              <div class="ai-msg"><div class="ai-bot-ava">🤖</div><div class="ai-bubble">Great question! Let's break down <b>'1.3 Operations on Real Numbers'</b> together. A useful way to approach it:
+                <div class="ai-step"><span class="n">1.</span><span><b>What's being asked?</b> Restate the question in your own words.</span></div>
+                <div class="ai-step"><span class="n">2.</span><span><b>What do you already know?</b> List the relevant facts or formulas.</span></div>
+                <div class="ai-step"><span class="n">3.</span><span><b>What's the gap?</b> Identify what you need to find or prove.</span></div>
+                <div class="ai-step"><span class="n">4.</span><span><b>Strategy</b> — pick the method (example, formula, property).</span></div>
+                <div class="ai-step"><span class="n">5.</span><span><b>Solve step-by-step</b> and verify your answer.</span></div>
+                Would you like me to explain a specific operation or give an example?</div></div>
+            </div>
+            <div class="suggest-card" style="width:220px;flex-shrink:0">
+              <div style="font-size:12px;font-weight:800;color:var(--primary-dark);margin-bottom:12px">✨ Suggested Questions</div>
+              <div class="suggest-item">📄 What are real numbers? ›</div>
+              <div class="suggest-item">📋 Explain rational & irrational ›</div>
+              <div class="suggest-item">📐 Show practice questions ›</div>
+              <div class="suggest-item">📖 Create a quiz from chapter ›</div>
+            </div>
+          </div>
+          <div class="chat-input"><input placeholder="Type your doubt here…"><button class="send-btn">➤</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Live Classes -->
+    <section class="screen" data-screen="s-live">
+      <div class="notif-float"><button class="icon-btn">🔔<span class="dot"></span></button></div>
+      <div class="page-head"><div><div class="title">📹 Live Classes</div><div class="sub">Join your teachers in real time.</div></div></div>
+      <div class="section-head"><h2>🗓 Upcoming (0)</h2></div>
+      <div class="empty"><div class="e">🗓️</div><div class="t">No upcoming classes</div><div class="s">Check back later for scheduled live classes.</div></div>
+      <div class="section">
+        <div class="section-head"><h2>🕐 Past (2)</h2></div>
+        <div class="row-card"><div class="row-icon i-rose">√x</div><div class="row-body"><div class="flex between items-center wrap"><div><span class="pill pill-amber">Mathematics</span><div class="t" style="margin-top:6px">Algebra revision smoke test</div></div><span class="pill pill-green">Ended</span></div><div class="m"><span>👤 Anita Sharma</span><span>📅 Jun 5, 2026</span><span>🕐 12:54 AM</span></div></div><button class="btn btn-outline btn-sm">▶ View Recording</button></div>
+        <div class="row-card"><div class="row-icon i-rose">&lt;/&gt;</div><div class="row-body"><div class="flex between items-center wrap"><div><span class="pill pill-violet">Computer Science</span><div class="t" style="margin-top:6px">API smoke class</div></div><span class="pill pill-green">Ended</span></div><div class="m"><span>👤 Anita Sharma</span><span>📅 Jun 7, 2026</span><span>🕐 4:30 AM</span></div></div><button class="btn btn-outline btn-sm">▶ View Recording</button></div>
+      </div>
+    </section>
+
+    <!-- Student Profile -->
+    <section class="screen" data-screen="s-profile">
+      <div class="notif-float"><button class="icon-btn">🔔<span class="dot"></span></button></div>
+      <div class="page-head"><div><div class="title">Profile ✨</div><div class="sub">Your learning, your progress, your journey.</div></div></div>
+      <div class="profile-hero">
+        <div class="avatar-lg" style="background:linear-gradient(135deg,#7A1F3D,#C42060)">R</div>
+        <div style="flex:1"><span class="pill" style="background:rgba(255,255,255,.15);color:#fff">STUDENT</span><div class="ph-name">Rahul Verma</div><div class="ph-mail">student@bodhira.test</div><div class="ph-school">🏫 Bodhira Demo School · Grade 9</div></div>
+        <div style="font-size:80px;opacity:.7">📖</div>
+      </div>
+      <div class="metric-grid">
+        <div class="metric-card"><div class="mc-icon i-rose">🔥</div><div class="mc-label">STREAK</div><div class="mc-value">0 days</div><div class="mc-note">Keep it going!</div></div>
+        <div class="metric-card"><div class="mc-icon i-amber">⭐</div><div class="mc-label">XP POINTS</div><div class="mc-value">280</div><div class="mc-note">Great effort!</div></div>
+        <div class="metric-card"><div class="mc-icon i-green">✅</div><div class="mc-label">LESSONS DONE</div><div class="mc-value">2</div><div class="mc-note">Keep learning!</div></div>
+        <div class="metric-card"><div class="mc-icon i-violet">📋</div><div class="mc-label">QUIZZES</div><div class="mc-value">4</div><div class="mc-note">Nice attempt!</div></div>
+        <div class="metric-card"><div class="mc-icon i-blue">🎯</div><div class="mc-label">AVG SCORE</div><div class="mc-value">55%</div><div class="mc-note">You can do better!</div></div>
+      </div>
+      <div class="section card card-pad-lg">
+        <div class="section-head"><h2>🏅 Recent Achievements</h2></div>
+        <div class="flex items-center gap wrap" style="gap:24px">
+          <div style="font-size:64px">🏆</div>
+          <div style="flex:1;min-width:200px"><div style="font-size:16px;font-weight:800">Start your journey!</div><div style="font-size:13px;color:var(--text-2);margin:6px 0 12px">Complete lessons and quizzes to earn your first badge.</div><button class="btn btn-brand btn-sm">Explore Badges →</button></div>
+          <div class="flex items-center gap" style="gap:30px">
+            <div style="text-align:center"><div style="width:54px;height:54px;border-radius:50%;border:2px solid var(--primary);display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto">📖</div><div style="font-size:12px;font-weight:800;margin-top:6px;color:var(--primary-dark)">1 Lesson</div><div style="font-size:11px;color:var(--text-3)">In Progress</div></div>
+            <div style="text-align:center;opacity:.5"><div style="width:54px;height:54px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto">🔒</div><div style="font-size:12px;font-weight:800;margin-top:6px">3 Lessons</div><div style="font-size:11px;color:var(--text-3)">Locked</div></div>
+            <div style="text-align:center;opacity:.5"><div style="width:54px;height:54px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto">🔒</div><div style="font-size:12px;font-weight:800;margin-top:6px">5 Lessons</div><div style="font-size:11px;color:var(--text-3)">Locked</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Settings -->
+    <section class="screen" data-screen="s-settings">
+      <div class="page-head"><div><div class="title">Settings &amp; Preferences</div><div class="sub">Manage your account and personalize your learning experience.</div></div></div>
+      <div class="grid grid-2">
+        <div class="card card-pad-lg"><div class="section-head"><h2>👤 Profile Overview</h2></div><div class="flex items-center gap" style="gap:16px"><div class="avatar-lg" style="width:70px;height:70px;font-size:26px;background:linear-gradient(135deg,#7A1F3D,#C42060)">R</div><div><div style="font-size:18px;font-weight:800">Rahul Verma</div><div style="font-size:13px;color:var(--text-2)">Grade 9 · Section A</div><div style="font-size:13px;color:var(--text-3)">🏫 Bodhira Demo School</div></div></div><button class="btn btn-ghost btn-sm mt">✏️ Edit Profile →</button></div>
+        <div class="card card-pad-lg"><div class="section-head"><h2>🌐 Language</h2></div><div class="sub" style="margin-bottom:14px">Choose your preferred language. The app will switch instantly.</div><div class="lang-tabs"><div class="lang-tab active">🌐 English<br><small>EN</small></div><div class="lang-tab">हिन्दी<br><small>HI</small></div><div class="lang-tab">తెలుగు<br><small>TE</small></div></div></div>
+      </div>
+      <div class="grid grid-3 mt" style="margin-top:20px">
+        <div class="card card-pad-lg"><div class="section-head"><h2>🎨 Appearance</h2></div><div class="flex gap" style="gap:10px"><div class="theme-opt active"><span class="te">☀️</span>Bodhira Classic</div><div class="theme-opt"><span class="te">🌙</span>Dark Mode</div><div class="theme-opt"><span class="te">🌗</span>Light Mode</div></div></div>
+        <div class="card card-pad-lg"><div class="section-head"><h2>🔔 Notifications</h2></div>
+          <div class="set-row"><div><div class="sr-t">Assignments</div><div class="sr-s">New assignment alerts</div></div><div class="toggle on" onclick="this.classList.toggle('on')"><span class="knob"></span></div></div>
+          <div class="set-row"><div><div class="sr-t">Quizzes &amp; Tests</div><div class="sr-s">Upcoming quiz reminders</div></div><div class="toggle on" onclick="this.classList.toggle('on')"><span class="knob"></span></div></div>
+          <div class="set-row"><div><div class="sr-t">Live Classes</div><div class="sr-s">Class reminders</div></div><div class="toggle on" onclick="this.classList.toggle('on')"><span class="knob"></span></div></div>
+          <div class="set-row"><div><div class="sr-t">Achievements</div><div class="sr-s">Celebrate milestones</div></div><div class="toggle on" onclick="this.classList.toggle('on')"><span class="knob"></span></div></div>
+        </div>
+        <div class="card card-pad-lg"><div class="section-head"><h2>🎓 Learning Preferences</h2></div>
+          <div class="set-row"><div><div class="sr-t">Show XP Rewards</div><div class="sr-s">See XP for every activity</div></div><div class="toggle on" onclick="this.classList.toggle('on')"><span class="knob"></span></div></div>
+          <div class="set-row"><div><div class="sr-t">Daily Reminder</div><div class="sr-s">Gentle nudges</div></div><div class="toggle on" onclick="this.classList.toggle('on')"><span class="knob"></span></div></div>
+          <div class="set-row"><div><div class="sr-t">Weekly Summary</div><div class="sr-s">Progress recap</div></div><div class="toggle on" onclick="this.classList.toggle('on')"><span class="knob"></span></div></div>
+          <div class="set-row"><div><div class="sr-t">Smart Recommendations</div><div class="sr-s">AI suggestions</div></div><div class="toggle on" onclick="this.classList.toggle('on')"><span class="knob"></span></div></div>
+        </div>
+      </div>
+      <div class="card card-pad-lg mt" style="margin-top:20px"><div class="section-head"><h2>🛡 Account &amp; Security</h2></div><div class="qa-grid"><div class="qa-card"><div class="qa-ico i-rose">🔒</div><div class="qa-t">Change Password</div><div class="qa-s">Update your password</div></div><div class="qa-card"><div class="qa-ico i-blue">📱</div><div class="qa-t">Connected Devices</div><div class="qa-s">Manage logged-in devices</div></div><div class="qa-card"><div class="qa-ico i-green">👁</div><div class="qa-t">Privacy Settings</div><div class="qa-s">Control your data</div></div><div class="qa-card"><div class="qa-ico i-amber">⎋</div><div class="qa-t">Logout</div><div class="qa-s">Sign out all devices</div></div></div></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ════════════════════ TEACHER ════════════════════ -->
+<div class="app-shell" data-shell="teacher">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><div class="mark">📚</div><div><div class="title">Bodhira</div><div class="sub">TEACHER</div></div></div>
+    <div class="nav-group">
+      <div class="label">TEACH</div>
+      <div class="nav-link active" onclick="go('teacher','t-dash',this)"><span class="ico">🏠</span> Dashboard</div>
+      <div class="nav-link" onclick="go('teacher','t-classes',this)"><span class="ico">👥</span> My Classes</div>
+      <div class="nav-link" onclick="go('teacher','t-assign',this)"><span class="ico">📄</span> Assignments</div>
+      <div class="nav-link" onclick="go('teacher','t-quiz',this)"><span class="ico">✏️</span> Quizzes</div>
+      <div class="nav-link" onclick="go('teacher','t-live',this)"><span class="ico">📹</span> Live Classes</div>
+      <div class="nav-link" onclick="go('teacher','t-chat',this)"><span class="ico">💬</span> Parent Chats</div>
+    </div>
+    <div class="sidebar-user">
+      <div class="top"><div class="avatar" style="background:linear-gradient(135deg,#C42060,#7A1F3D);color:#fff">A</div><div><div class="name">Anita Sharma</div><div class="role">Teacher</div></div></div>
+      <button class="logout-btn">⎋ Logout</button>
+    </div>
+  </aside>
+  <main class="main">
+
+    <!-- Teacher Dashboard -->
+    <section class="screen active" data-screen="t-dash">
+      <div class="notif-float"><button class="icon-btn">🔔<span class="dot"></span></button></div>
+      <div class="page-head"><div><div class="sub" style="margin:0">Welcome back,</div><div class="title">Anita Sharma 👋</div><div class="sub">🏫 Bodhira Demo School · 1 class · 1 student</div></div></div>
+      <div class="metric-grid">
+        <div class="metric-card"><div class="mc-icon i-rose">📋</div><div class="mc-label">Pending Grading</div><div class="mc-value">1</div><div class="mc-note">Needs your review</div></div>
+        <div class="metric-card"><div class="mc-icon i-violet">📑</div><div class="mc-label">Active Assignments</div><div class="mc-value">1</div><div class="mc-note">In progress</div></div>
+        <div class="metric-card"><div class="mc-icon i-amber">✏️</div><div class="mc-label">Published Quizzes</div><div class="mc-value">15</div><div class="mc-note">Total quizzes</div></div>
+        <div class="metric-card"><div class="mc-icon i-green">✅</div><div class="mc-label">Marked Today</div><div class="mc-value">0</div><div class="mc-note">Submissions</div></div>
+      </div>
+      <div class="grid grid-2-3 section">
+        <div>
+          <div class="section-head"><h2>📖 Your Classes</h2><span class="see-all">See all classes →</span></div>
+          <div class="card gloss"><div class="flex gap" style="gap:16px"><div class="cl-thumb" style="background:linear-gradient(135deg,#F59E0B,#EF4444);width:130px;height:120px;font-size:46px">🏫</div><div style="flex:1"><div class="flex between"><div style="font-family:'Poppins';font-size:20px;font-weight:800">Grade 9 - A</div><span style="font-size:18px;color:var(--text-3)">⋮</span></div><div style="font-size:12px;color:var(--primary-dark);font-weight:700;letter-spacing:.5px">1 STUDENTS</div><div style="font-size:12px;color:var(--text-3);margin:14px 0 6px">Continue where you left off</div><div class="flex between items-center"><span style="font-size:14px;font-weight:700">📘 Chapter 1: Number Systems</span><span class="pct">40%</span></div><div class="progress-wrap"><div class="progress-fill" style="width:40%"></div></div><button class="btn btn-brand btn-sm btn-block mt">Open class →</button></div></div></div>
+        </div>
+        <div>
+          <div class="section-head"><h2>📂 Recent Submissions</h2><span class="see-all">View all →</span></div>
+          <div class="row-card" style="margin:0"><div class="row-icon i-rose">📄</div><div class="row-body"><div class="flex between items-center"><div class="t" style="font-size:14px">Chapter 1 Practice Sheet</div><span class="pill pill-green">Submitted</span></div><div class="m">Rahul Verma · Grade 9 - A</div><div style="font-size:11px;color:var(--text-3);margin-top:6px">1 week ago</div></div></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h2>✨ Quick Actions</h2></div>
+        <div class="qa-grid">
+          <div class="qa-card"><div class="qa-ico i-rose">📝</div><div class="qa-t">Create Assignment</div><div class="qa-s">Assign tasks to students →</div></div>
+          <div class="qa-card"><div class="qa-ico i-violet">❓</div><div class="qa-t">Create Quiz</div><div class="qa-s">Add questions and publish →</div></div>
+          <div class="qa-card"><div class="qa-ico i-green">📹</div><div class="qa-t">Schedule Live Class</div><div class="qa-s">Plan and host a session →</div></div>
+          <div class="qa-card"><div class="qa-ico i-amber">📊</div><div class="qa-t">View Reports</div><div class="qa-s">Track progress →</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teacher My Classes -->
+    <section class="screen" data-screen="t-classes">
+      <div class="notif-float"><button class="icon-btn">🔔<span class="dot"></span></button></div>
+      <div class="page-head"><div><div class="title">My Classes</div><div class="sub">1 class</div></div></div>
+      <div class="hero-card" style="padding:26px;display:flex;align-items:center;gap:20px"><div style="font-size:54px">🏫</div><div style="flex:1"><div style="font-family:'Poppins';font-size:22px;font-weight:800">Manage your classes with ease</div><div style="opacity:.8;margin-top:6px">View class details, track attendance and engage better with your students.</div></div><div style="font-size:60px">📚</div></div>
+      <div class="section-head"><h2>Your Classes</h2><div class="flex gap"><div class="seg"><button class="active">▦</button><button>☰</button></div><button class="btn btn-brand btn-sm">+ Add Class</button></div></div>
+      <div class="card gloss"><div class="flex between items-center wrap" style="gap:16px"><div class="flex items-center gap" style="gap:16px"><div class="sc-icon i-blue" style="width:64px;height:64px;font-size:30px">🏫</div><div><div style="font-family:'Poppins';font-size:20px;font-weight:800">Grade 9 - A</div><div style="font-size:12px;color:var(--primary-dark);font-weight:700">1 STUDENT · A.Y 2026-27</div></div></div><span style="font-size:18px;color:var(--text-3)">⋯</span></div><div class="flex gap mt" style="gap:30px;border-top:1px solid var(--border-2);padding-top:16px"><div><div style="font-size:11px;color:var(--text-3);font-weight:700">CLASS TEACHER</div><div style="font-size:13px;font-weight:700">👤 Anita Sharma</div></div><div><div style="font-size:11px;color:var(--text-3);font-weight:700">CREATED ON</div><div style="font-size:13px;font-weight:700">📅 12 May 2026</div></div></div><div class="flex gap mt"><button class="btn btn-brand btn-sm">📊 Overview</button><button class="btn btn-ghost btn-sm">👥 Attendance</button></div></div>
+    </section>
+
+    <!-- Teacher Assignments -->
+    <section class="screen" data-screen="t-assign">
+      <div class="page-head"><div><div class="title">Assignments</div><div class="sub">2 total assignments</div></div><button class="btn btn-brand">+ New Assignment</button></div>
+      <div class="banner" style="margin:0 0 20px"><span class="be">📋</span><div style="flex:1"><div class="bt">Create and manage assignments for your students.</div><div class="bs">Track submissions and keep your class on the right path.</div></div></div>
+      <div class="row-card"><div class="row-icon i-rose">📄</div><div class="row-body"><div class="t">Chapter 1 Practice Sheet</div><div class="m"><span>Grade 9 - A</span><span>Mathematics</span><span>📅 Due Jun 09, 2026</span><span class="pill pill-gray">📋 50 marks</span></div></div><div style="text-align:right"><span class="pill pill-green">1 submission</span><div style="font-size:20px;color:var(--text-3);margin-top:8px">→</div></div></div>
+      <div class="row-card"><div class="row-icon i-rose">📄</div><div class="row-body"><div class="t">Polynomials Worksheet</div><div class="m"><span>Grade 9 - A</span><span>Mathematics</span><span>📅 Due Jun 16, 2026</span><span class="pill pill-gray">📋 30 marks</span></div></div><div style="text-align:right"><span class="pill pill-amber">0 submissions</span><div style="font-size:20px;color:var(--text-3);margin-top:8px">→</div></div></div>
+    </section>
+
+    <!-- Teacher Quizzes -->
+    <section class="screen" data-screen="t-quiz">
+      <div class="notif-float"><button class="icon-btn">🔔<span class="dot"></span></button></div>
+      <div class="page-head"><div><div class="title">My Quizzes</div><div class="sub">16 quizzes created</div></div><button class="btn btn-brand">+ New Quiz</button></div>
+      <div class="row-card"><div class="row-icon i-amber">✏️</div><div class="row-body"><div class="t">zsxdcv</div><div class="m"><span>Computer Science</span><span>Q Q</span><span>⏱ 15 min</span><span>0 marks</span></div></div><div style="text-align:right"><span class="pill pill-amber">0 attempts</span><div style="font-size:20px;color:var(--danger);margin-top:8px">→</div></div></div>
+      <div class="row-card"><div class="row-icon i-rose">✏️</div><div class="row-body"><div class="t">Quiz – Chapter 2: Beehive Poems</div><div class="m"><span>English</span><span>Chapter 2: Beehive Poems</span><span>5 Q</span><span>⏱ 10 min</span><span>10 marks</span></div></div><div style="text-align:right"><span class="pill pill-green">1 attempt</span><div style="font-size:20px;color:var(--danger);margin-top:8px">→</div></div></div>
+      <div class="row-card"><div class="row-icon i-amber">✏️</div><div class="row-body"><div class="t">Quiz – Chapter 3: Reading Skills</div><div class="m"><span>English</span><span>Chapter 3: Reading Skills</span><span>5 Q</span><span>⏱ 10 min</span><span>10 marks</span></div></div><div style="text-align:right"><span class="pill pill-green">1 attempt</span><div style="font-size:20px;color:var(--danger);margin-top:8px">→</div></div></div>
+      <div class="row-card"><div class="row-icon i-rose">✏️</div><div class="row-body"><div class="t">Quiz – Chapter 1: India — Size &amp; Location</div><div class="m"><span>Social Studies</span><span>Chapter 1</span><span>5 Q</span><span>⏱ 10 min</span><span>10 marks</span></div></div><div style="text-align:right"><span class="pill pill-green">1 attempt</span><div style="font-size:20px;color:var(--danger);margin-top:8px">→</div></div></div>
+      <div class="row-card"><div class="row-icon i-rose">✏️</div><div class="row-body"><div class="t">Quiz – Chapter 2: The French Revolution</div><div class="m"><span>Social Studies</span><span>Chapter 2</span><span>5 Q</span><span>⏱ 10 min</span><span>10 marks</span></div></div><div style="text-align:right"><span class="pill pill-amber">0 attempts</span><div style="font-size:20px;color:var(--danger);margin-top:8px">→</div></div></div>
+    </section>
+
+    <!-- Teacher Live Classes -->
+    <section class="screen" data-screen="t-live">
+      <div class="page-head"><div><div class="title">📹 Live Classes</div><div class="sub">Schedule and host sessions for your class.</div></div><button class="btn btn-brand">+ Schedule Class</button></div>
+      <div class="section-head"><h2>🗓 Upcoming (0)</h2></div>
+      <div class="empty"><div class="e">🗓️</div><div class="t">No upcoming classes</div><div class="s">Schedule a new live class to get started.</div></div>
+      <div class="section"><div class="section-head"><h2>🕐 Past (2)</h2></div>
+        <div class="row-card"><div class="row-icon i-rose">√x</div><div class="row-body"><div class="flex between items-center wrap"><div><span class="pill pill-amber">Mathematics</span><div class="t" style="margin-top:6px">Algebra revision smoke test</div></div><span class="pill pill-green">Ended</span></div><div class="m"><span>📅 Jun 5, 2026</span><span>🕐 12:54 AM · 1 attended</span></div></div><button class="btn btn-outline btn-sm">▶ Recording</button></div>
+        <div class="row-card"><div class="row-icon i-violet">&lt;/&gt;</div><div class="row-body"><div class="flex between items-center wrap"><div><span class="pill pill-violet">Computer Science</span><div class="t" style="margin-top:6px">API smoke class</div></div><span class="pill pill-green">Ended</span></div><div class="m"><span>📅 Jun 7, 2026</span><span>🕐 4:30 AM · 1 attended</span></div></div><button class="btn btn-outline btn-sm">▶ Recording</button></div>
+      </div>
+    </section>
+
+    <!-- Teacher Parent Chats -->
+    <section class="screen" data-screen="t-chat">
+      <div class="page-head"><div><div class="title">💬 Parent Chats</div><div class="sub">1 conversation</div></div></div>
+      <div class="chat-shell">
+        <div class="chat-list">
+          <input class="chat-search" placeholder="🔍 Search chats…">
+          <div class="chat-item active"><div class="chat-avatar" style="background:linear-gradient(135deg,#C42060,#7A1F3D)">S</div><div style="flex:1;min-width:0"><div class="flex between"><span class="ci-name">Suresh Verma</span><span class="ci-time">2 days ago</span></div><div class="ci-last">Hello sir.</div></div><span style="width:9px;height:9px;border-radius:50%;background:var(--danger);flex-shrink:0"></span></div>
+        </div>
+        <div class="chat-main">
+          <div class="chat-head"><div class="chat-avatar" style="width:40px;height:40px;background:linear-gradient(135deg,#C42060,#7A1F3D)">S</div><div><div style="font-weight:800">Suresh Verma</div><div style="font-size:12px;color:var(--text-3)">Parent</div></div><div style="margin-left:auto" class="flex gap"><button class="icon-btn" style="width:38px;height:38px;font-size:16px">⋯</button><button class="icon-btn" style="width:38px;height:38px;font-size:16px">🔔<span class="dot"></span></button></div></div>
+          <div class="chat-body">
+            <div style="text-align:center;font-size:11px;color:var(--text-3);font-weight:600">June 08, 2025</div>
+            <div class="bubble me">Hello sir.<div class="ts">10:07 AM ✓✓</div></div>
+          </div>
+          <div class="chat-input"><button class="icon-btn" style="width:42px;height:42px">📎</button><input placeholder="Type a message…"><button class="send-btn">➤</button></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ════════════════════ PARENT ════════════════════ -->
+<div class="app-shell" data-shell="parent">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><div class="mark">📖</div><div><div class="title">Bodhira</div><div class="sub">PARENT</div></div></div>
+    <div class="nav-group">
+      <div class="label">OVERVIEW</div>
+      <div class="nav-link active" onclick="go('parent','p-dash',this)"><span class="ico">🏠</span> Dashboard</div>
+      <div class="nav-link" onclick="go('parent','p-chat',this)"><span class="ico">💬</span> My Chats</div>
+    </div>
+    <div class="nav-group">
+      <div class="label">MY CHILD</div>
+      <div class="nav-link"><span class="ico">🧒</span> Rahul Verma ›</div>
+    </div>
+    <div class="sidebar-user">
+      <div class="top"><div class="avatar" style="background:linear-gradient(135deg,#C42060,#7A1F3D);color:#fff">S</div><div><div class="name">Suresh Verma</div><div class="role">Parent</div></div></div>
+      <button class="logout-btn">⎋ Logout</button>
+    </div>
+  </aside>
+  <main class="main">
+
+    <!-- Parent Dashboard -->
+    <section class="screen active" data-screen="p-dash">
+      <div class="notif-float"><button class="icon-btn">🔔<span class="dot"></span></button></div>
+      <div class="page-head"><div><div class="title">Welcome! 👋</div><div class="sub">Here's how your child is doing.</div></div></div>
+      <div class="row-card" style="background:linear-gradient(135deg,#FFE8EE,#FDF4E8);border-color:var(--border)"><div class="row-icon i-rose">📋</div><div class="row-body"><div style="font-size:11px;font-weight:800;color:var(--danger);letter-spacing:.5px">ALERT</div><div class="t">Rahul has 1 assignment pending</div><div class="d">Due soon. Check details to stay on track.</div></div><button class="btn btn-brand btn-sm">View Assignment</button></div>
+      <div class="section-head" style="margin-top:24px"><h2>Rahul's Progress at a Glance</h2></div>
+      <div class="metric-grid">
+        <div class="metric-card"><div class="mc-icon i-green">📅</div><div class="mc-label">Attendance</div><div class="mc-value">80%</div><div class="mc-note">🙂 Good · Keep it up!</div></div>
+        <div class="metric-card"><div class="mc-icon i-violet">⭐</div><div class="mc-label">Average Score</div><div class="mc-value">55%</div><div class="mc-note">😐 Can Improve</div></div>
+        <div class="metric-card"><div class="mc-icon i-blue">📖</div><div class="mc-label">Lessons Completed</div><div class="mc-value">2</div><div class="mc-note">🎉 Great Start</div></div>
+        <div class="metric-card"><div class="mc-icon i-amber">⏱</div><div class="mc-label">Pending Tasks</div><div class="mc-value">1</div><div class="mc-note">⚠️ Needs Attention</div></div>
+      </div>
+      <div class="grid grid-2 section">
+        <div class="card card-pad-lg"><div class="section-head"><h2>📅 Upcoming</h2><span class="see-all">View All →</span></div>
+          <div class="row-card" style="margin-bottom:12px;box-shadow:none"><div class="row-icon i-rose">📄</div><div class="row-body"><div class="t" style="font-size:14px">Assignment · Science – Chapter 3 Worksheet</div><div class="m">Due: Jun 10, 2025</div></div><span class="pill pill-rose">2 days left</span></div>
+          <div class="row-card" style="margin:0;box-shadow:none"><div class="row-icon i-violet">❓</div><div class="row-body"><div class="t" style="font-size:14px">Quiz · Math – Practice Quiz</div><div class="m">Due: Jun 14, 2025</div></div><span class="pill pill-violet">6 days left</span></div>
+        </div>
+        <div class="card card-pad-lg"><div class="section-head"><h2>📈 Recent Activity</h2><span class="see-all">View All →</span></div>
+          <div class="flex gap mt-s" style="gap:12px;margin-bottom:14px"><span style="font-size:20px">✅</span><div><div style="font-size:13px;font-weight:700">Rahul submitted Science – Chapter 2 Worksheet</div><div style="font-size:11px;color:var(--text-3)">Jun 6, 2025 · 10:30 AM</div></div></div>
+          <div class="flex gap" style="gap:12px;margin-bottom:14px"><span style="font-size:20px">⭐</span><div><div style="font-size:13px;font-weight:700">Rahul scored 8/15 in Math – Practice Quiz</div><div style="font-size:11px;color:var(--text-3)">Jun 5, 2025 · 02:15 PM</div></div></div>
+          <div class="flex gap" style="gap:12px"><span style="font-size:20px">📖</span><div><div style="font-size:13px;font-weight:700">Completed lesson: The Cell Structure</div><div style="font-size:11px;color:var(--text-3)">Jun 4, 2025 · 11:20 AM</div></div></div>
+        </div>
+      </div>
+      <div class="banner"><span class="be">🏆</span><div style="flex:1"><div class="bt">Small steps today, big success tomorrow! 🚀</div><div class="bs">You're doing a great job supporting Rahul.</div></div></div>
+    </section>
+
+    <!-- Parent Chats -->
+    <section class="screen" data-screen="p-chat">
+      <div class="page-head"><div><div class="title">💬 My Chats</div><div class="sub">Chat with your child's teachers.</div></div></div>
+      <div class="chat-shell">
+        <div class="chat-list">
+          <input class="chat-search" placeholder="🔍 Search chats…">
+          <div class="chat-item active"><div class="chat-avatar" style="background:linear-gradient(135deg,#C42060,#7A1F3D)">A</div><div style="flex:1;min-width:0"><div class="flex between"><span class="ci-name">Anita Sharma</span><span class="ci-time">2 days ago</span></div><div class="ci-last">Teacher · Grade 9 - A</div></div></div>
+        </div>
+        <div class="chat-main">
+          <div class="chat-head"><div class="chat-avatar" style="width:40px;height:40px;background:linear-gradient(135deg,#C42060,#7A1F3D)">A</div><div><div style="font-weight:800">Anita Sharma</div><div style="font-size:12px;color:var(--text-3)">Teacher</div></div></div>
+          <div class="chat-body">
+            <div style="text-align:center;font-size:11px;color:var(--text-3);font-weight:600">June 08, 2025</div>
+            <div class="bubble me">Hello sir.<div class="ts">10:07 AM ✓✓</div></div>
+            <div class="bubble them">Hello! Rahul is doing well in Mathematics. Keep encouraging his practice. 👍<div class="ts">10:12 AM</div></div>
+          </div>
+          <div class="chat-input"><button class="icon-btn" style="width:42px;height:42px">📎</button><input placeholder="Type a message…"><button class="send-btn">➤</button></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ════════════════════ ADMIN ════════════════════ -->
+<div class="app-shell" data-shell="admin">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><div class="mark">🏫</div><div><div class="title">Bodhira</div><div class="sub">ADMIN</div></div></div>
+    <div class="nav-group">
+      <div class="label">OVERVIEW</div>
+      <div class="nav-link active" onclick="go('admin','a-dash',this)"><span class="ico">🏠</span> Dashboard</div>
+      <div class="nav-link" onclick="go('admin','a-analytics',this)"><span class="ico">📊</span> Analytics</div>
+    </div>
+    <div class="nav-group">
+      <div class="label">MANAGE</div>
+      <div class="nav-link" onclick="go('admin','a-users',this)"><span class="ico">👥</span> Users</div>
+      <div class="nav-link" onclick="go('admin','a-classes',this)"><span class="ico">🏫</span> Classes</div>
+      <div class="nav-link" onclick="go('admin','a-subjects',this)"><span class="ico">📚</span> Subjects</div>
+      <div class="nav-link" onclick="go('admin','a-syllabus',this)"><span class="ico">📗</span> Syllabus</div>
+      <div class="nav-link" onclick="go('admin','a-billing',this)"><span class="ico">💳</span> Billing</div>
+    </div>
+    <div class="sidebar-user">
+      <div class="top"><div class="avatar">D</div><div><div class="name">Demo Admin</div><div class="role">Administrator</div></div></div>
+      <button class="logout-btn">⎋ Logout</button>
+    </div>
+  </aside>
+  <main class="main">
+
+    <!-- Admin Dashboard -->
+    <section class="screen active" data-screen="a-dash">
+      <div class="notif-float"><button class="icon-btn">🔔<span class="dot" style="background:var(--danger)"></span></button></div>
+      <div class="hero-card">
+        <div class="greet">DASHBOARD</div>
+        <div class="name">Welcome back! 👋</div>
+        <div class="tagline">Here's what's happening in your school today.</div>
+        <div class="flex gap mt"><span class="stat-cell" style="display:inline-block">📅 Today · May 24, 2025</span><span class="stat-cell" style="display:inline-block">🕐 School Time · 10:30 AM</span></div>
+        <div class="hero-illu">🏫</div>
+      </div>
+      <div class="section-head"><h2>School Overview</h2></div>
+      <div class="metric-grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">
+        <div class="metric-card"><div class="mc-icon i-violet">👥</div><div class="mc-value">3</div><div class="mc-label">Students</div><span class="see-all" style="font-size:11px">View all →</span></div>
+        <div class="metric-card"><div class="mc-icon i-green">🧑‍🏫</div><div class="mc-value">1</div><div class="mc-label">Teachers</div><span class="see-all" style="font-size:11px">View all →</span></div>
+        <div class="metric-card"><div class="mc-icon i-amber">👨‍👩‍👧</div><div class="mc-value">1</div><div class="mc-label">Parents</div><span class="see-all" style="font-size:11px">View all →</span></div>
+        <div class="metric-card"><div class="mc-icon i-rose">🏫</div><div class="mc-value">1</div><div class="mc-label">Classes</div><span class="see-all" style="font-size:11px">View all →</span></div>
+        <div class="metric-card"><div class="mc-icon i-blue">📚</div><div class="mc-value">5</div><div class="mc-label">Subjects</div><span class="see-all" style="font-size:11px">View all →</span></div>
+        <div class="metric-card"><div class="mc-icon i-green">📊</div><div class="mc-value">0%</div><div class="mc-label">Attendance Today</div><span class="see-all" style="font-size:11px">View report</span></div>
+        <div class="metric-card"><div class="mc-icon i-amber">📑</div><div class="mc-value">2</div><div class="mc-label">Active Assignments</div><span class="see-all" style="font-size:11px">View all →</span></div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h2>Quick Actions</h2></div>
+        <div class="qa-grid">
+          <div class="qa-card"><div class="qa-ico i-violet">🧑‍💼</div><div class="qa-t">Add User</div><div class="qa-s">Add student, teacher or parent →</div></div>
+          <div class="qa-card"><div class="qa-ico i-green">🏫</div><div class="qa-t">Add Class</div><div class="qa-s">Create a new class or section →</div></div>
+          <div class="qa-card"><div class="qa-ico i-blue">📚</div><div class="qa-t">Manage Subjects</div><div class="qa-s">Create and manage subjects →</div></div>
+          <div class="qa-card"><div class="qa-ico i-amber">📊</div><div class="qa-t">View Analytics</div><div class="qa-s">Track performance and trends →</div></div>
+        </div>
+      </div>
+      <div class="banner"><span class="be">📈</span><div style="flex:1"><div class="bt">Insights at a glance</div><div class="bs">Track school performance and make data-driven decisions.</div></div><div class="flex gap" style="gap:24px"><div style="text-align:center"><div style="font-family:'Poppins';font-weight:900;font-size:22px;color:var(--primary-dark)">55%</div><div style="font-size:11px;color:var(--text-3)">Avg Score</div></div><div style="text-align:center"><div style="font-family:'Poppins';font-weight:900;font-size:22px;color:var(--warning)">2</div><div style="font-size:11px;color:var(--text-3)">Pending</div></div><div style="text-align:center"><div style="font-family:'Poppins';font-weight:900;font-size:22px;color:var(--success)">+12%</div><div style="font-size:11px;color:var(--text-3)">Trend</div></div></div><button class="btn btn-outline">View Analytics →</button></div>
+    </section>
+
+    <!-- Admin Analytics -->
+    <section class="screen" data-screen="a-analytics">
+      <div class="page-head"><div><div class="title">📊 Analytics</div><div class="sub">Track school-wide performance and engagement trends.</div></div><div class="seg"><button class="active">This Term</button><button>This Month</button><button>This Week</button></div></div>
+      <div class="metric-grid">
+        <div class="metric-card"><div class="mc-icon i-violet">⭐</div><div class="mc-label">Average Score</div><div class="mc-value">55%</div><div class="mc-note" style="color:var(--success)">▲ +12% vs last term</div></div>
+        <div class="metric-card"><div class="mc-icon i-green">📅</div><div class="mc-label">Avg Attendance</div><div class="mc-value">80%</div><div class="mc-note" style="color:var(--success)">▲ +4%</div></div>
+        <div class="metric-card"><div class="mc-icon i-amber">📝</div><div class="mc-label">Quiz Completion</div><div class="mc-value">67%</div><div class="mc-note" style="color:var(--danger)">▼ -2%</div></div>
+        <div class="metric-card"><div class="mc-icon i-blue">🎯</div><div class="mc-label">Active Learners</div><div class="mc-value">3 / 3</div><div class="mc-note">All active this week</div></div>
+      </div>
+      <div class="grid grid-2-3 section">
+        <div class="card card-pad-lg"><div class="section-head"><h2>Performance Trend</h2><span class="see-all">Last 6 months</span></div>
+          <div style="display:flex;align-items:flex-end;gap:14px;height:200px;padding:14px 0">
+            <div style="flex:1;text-align:center"><div style="height:90px;background:linear-gradient(180deg,#A78BFA,#6D28D9);border-radius:8px 8px 0 0"></div><div style="font-size:11px;color:var(--text-3);margin-top:6px">Jan</div></div>
+            <div style="flex:1;text-align:center"><div style="height:120px;background:linear-gradient(180deg,#A78BFA,#6D28D9);border-radius:8px 8px 0 0"></div><div style="font-size:11px;color:var(--text-3);margin-top:6px">Feb</div></div>
+            <div style="flex:1;text-align:center"><div style="height:100px;background:linear-gradient(180deg,#A78BFA,#6D28D9);border-radius:8px 8px 0 0"></div><div style="font-size:11px;color:var(--text-3);margin-top:6px">Mar</div></div>
+            <div style="flex:1;text-align:center"><div style="height:150px;background:linear-gradient(180deg,#A78BFA,#6D28D9);border-radius:8px 8px 0 0"></div><div style="font-size:11px;color:var(--text-3);margin-top:6px">Apr</div></div>
+            <div style="flex:1;text-align:center"><div style="height:130px;background:linear-gradient(180deg,#A78BFA,#6D28D9);border-radius:8px 8px 0 0"></div><div style="font-size:11px;color:var(--text-3);margin-top:6px">May</div></div>
+            <div style="flex:1;text-align:center"><div style="height:170px;background:linear-gradient(180deg,#D8A86C,#A87840);border-radius:8px 8px 0 0;box-shadow:0 0 14px rgba(196,149,96,.4)"></div><div style="font-size:11px;color:var(--text-3);margin-top:6px">Jun</div></div>
+          </div>
+        </div>
+        <div class="card card-pad-lg"><div class="section-head"><h2>Subject Mastery</h2></div>
+          <div style="margin-bottom:16px"><div class="flex between" style="font-size:13px;font-weight:700;margin-bottom:6px"><span>📐 Mathematics</span><span>75%</span></div><div class="progress-wrap"><div class="progress-fill pf-violet" style="width:75%"></div></div></div>
+          <div style="margin-bottom:16px"><div class="flex between" style="font-size:13px;font-weight:700;margin-bottom:6px"><span>🧪 Science</span><span>60%</span></div><div class="progress-wrap"><div class="progress-fill pf-green" style="width:60%"></div></div></div>
+          <div style="margin-bottom:16px"><div class="flex between" style="font-size:13px;font-weight:700;margin-bottom:6px"><span>📖 English</span><span>80%</span></div><div class="progress-wrap"><div class="progress-fill pf-amber" style="width:80%"></div></div></div>
+          <div><div class="flex between" style="font-size:13px;font-weight:700;margin-bottom:6px"><span>🌍 Social Studies</span><span>50%</span></div><div class="progress-wrap"><div class="progress-fill pf-rose" style="width:50%"></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Users -->
+    <section class="screen" data-screen="a-users">
+      <div class="page-head"><div><div class="title">👥 Users</div><div class="sub">Manage students, teachers and parents.</div></div><button class="btn btn-brand">+ Add User</button></div>
+      <div class="filter-bar"><span class="filter-chip active">All</span><span class="filter-chip">Students</span><span class="filter-chip">Teachers</span><span class="filter-chip">Parents</span></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>User</th><th>Role</th><th>Class</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          <tr><td><div class="u-cell"><div class="u-ava" style="background:linear-gradient(135deg,#C42060,#7A1F3D)">R</div><div><div style="font-weight:700">Rahul Verma</div><div style="font-size:11px;color:var(--text-3)">student@bodhira.test</div></div></div></td><td><span class="pill pill-violet">Student</span></td><td>Grade 9 - A</td><td><span class="pill pill-green">● Active</span></td><td><span style="color:var(--primary-dark);font-weight:700;cursor:pointer">Edit</span></td></tr>
+          <tr><td><div class="u-cell"><div class="u-ava" style="background:linear-gradient(135deg,#7C3AED,#A78BFA)">A</div><div><div style="font-weight:700">Anita Sharma</div><div style="font-size:11px;color:var(--text-3)">teacher@bodhira.test</div></div></div></td><td><span class="pill pill-amber">Teacher</span></td><td>Grade 9 - A</td><td><span class="pill pill-green">● Active</span></td><td><span style="color:var(--primary-dark);font-weight:700;cursor:pointer">Edit</span></td></tr>
+          <tr><td><div class="u-cell"><div class="u-ava" style="background:linear-gradient(135deg,#15803D,#34D399)">S</div><div><div style="font-weight:700">Suresh Verma</div><div style="font-size:11px;color:var(--text-3)">parent@bodhira.test</div></div></div></td><td><span class="pill pill-gray">Parent</span></td><td>—</td><td><span class="pill pill-green">● Active</span></td><td><span style="color:var(--primary-dark);font-weight:700;cursor:pointer">Edit</span></td></tr>
+          <tr><td><div class="u-cell"><div class="u-ava" style="background:linear-gradient(135deg,#1D4ED8,#60A5FA)">P</div><div><div style="font-weight:700">Priya Nair</div><div style="font-size:11px;color:var(--text-3)">priya@bodhira.test</div></div></div></td><td><span class="pill pill-violet">Student</span></td><td>Grade 9 - A</td><td><span class="pill pill-amber">● Invited</span></td><td><span style="color:var(--primary-dark);font-weight:700;cursor:pointer">Edit</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- Admin Classes -->
+    <section class="screen" data-screen="a-classes">
+      <div class="page-head"><div><div class="title">🏫 Classes</div><div class="sub">Create and manage classes &amp; sections.</div></div><button class="btn btn-brand">+ Add Class</button></div>
+      <div class="grid grid-3">
+        <div class="subject-card"><div class="sc-head"><div class="sc-icon i-blue" style="font-size:30px">🏫</div><div><div class="sc-name">Grade 9 - A</div><div class="sc-grade">A.Y 2026-27</div></div></div><div class="sc-stats"><span class="sc-stat">👥 1 Student</span><span class="sc-stat">👤 Anita Sharma</span></div><button class="btn btn-outline btn-sm btn-block mt">Manage →</button></div>
+        <div class="subject-card"><div class="sc-head"><div class="sc-icon i-green" style="font-size:30px">🏫</div><div><div class="sc-name">Grade 10 - B</div><div class="sc-grade">A.Y 2026-27</div></div></div><div class="sc-stats"><span class="sc-stat">👥 0 Students</span><span class="sc-stat">👤 Unassigned</span></div><button class="btn btn-outline btn-sm btn-block mt">Manage →</button></div>
+        <div class="subject-card" style="border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:180px;cursor:pointer"><div style="font-size:40px">➕</div><div style="font-weight:800;margin-top:8px">Add New Class</div><div style="font-size:12px;color:var(--text-3)">Create a class or section</div></div>
+      </div>
+    </section>
+
+    <!-- Admin Subjects -->
+    <section class="screen" data-screen="a-subjects">
+      <div class="page-head"><div><div class="title">📚 Subjects</div><div class="sub">Manage the subject catalogue for your school.</div></div><button class="btn btn-brand">+ Add Subject</button></div>
+      <div class="grid grid-3">
+        <div class="subject-card"><div class="sc-head"><div class="sc-icon i-blue">📐</div><div><div class="sc-name">Mathematics</div><div class="sc-grade">5 CHAPTERS · 24 LESSONS</div></div></div><button class="btn btn-ghost btn-sm btn-block mt">Manage Syllabus →</button></div>
+        <div class="subject-card"><div class="sc-head"><div class="sc-icon i-green">🧪</div><div><div class="sc-name">Science</div><div class="sc-grade">4 CHAPTERS · 18 LESSONS</div></div></div><button class="btn btn-ghost btn-sm btn-block mt">Manage Syllabus →</button></div>
+        <div class="subject-card"><div class="sc-head"><div class="sc-icon i-amber">📖</div><div><div class="sc-name">English</div><div class="sc-grade">3 CHAPTERS · 20 LESSONS</div></div></div><button class="btn btn-ghost btn-sm btn-block mt">Manage Syllabus →</button></div>
+        <div class="subject-card"><div class="sc-head"><div class="sc-icon i-rose">🌍</div><div><div class="sc-name">Social Studies</div><div class="sc-grade">3 CHAPTERS · 16 LESSONS</div></div></div><button class="btn btn-ghost btn-sm btn-block mt">Manage Syllabus →</button></div>
+        <div class="subject-card"><div class="sc-head"><div class="sc-icon i-violet">💻</div><div><div class="sc-name">Computer Science</div><div class="sc-grade">3 CHAPTERS · 22 LESSONS</div></div></div><button class="btn btn-ghost btn-sm btn-block mt">Manage Syllabus →</button></div>
+        <div class="subject-card"><div class="sc-head"><div class="sc-icon i-blue">💬</div><div><div class="sc-name">Communication</div><div class="sc-grade">2 CHAPTERS · 12 LESSONS</div></div></div><button class="btn btn-ghost btn-sm btn-block mt">Manage Syllabus →</button></div>
+      </div>
+    </section>
+
+    <!-- Admin Syllabus -->
+    <section class="screen" data-screen="a-syllabus">
+      <div class="page-head"><div><div class="title">📗 Syllabus</div><div class="sub">Mathematics · Grade 9 · Chapter structure</div></div><button class="btn btn-brand">+ Add Chapter</button></div>
+      <div class="card" style="margin-bottom:14px"><div class="flex between items-center"><div class="flex items-center gap"><div class="row-icon i-violet">1</div><div><div style="font-weight:800">Chapter 1: Number Systems</div><div style="font-size:12px;color:var(--text-3)">8 lessons · 3 videos · 1 quiz</div></div></div><div class="flex gap"><span class="pill pill-green">Published</span><button class="btn btn-ghost btn-sm">Edit</button></div></div></div>
+      <div class="card" style="margin-bottom:14px"><div class="flex between items-center"><div class="flex items-center gap"><div class="row-icon i-blue">2</div><div><div style="font-weight:800">Chapter 2: Polynomials</div><div style="font-size:12px;color:var(--text-3)">6 lessons · 4 videos · 1 quiz</div></div></div><div class="flex gap"><span class="pill pill-green">Published</span><button class="btn btn-ghost btn-sm">Edit</button></div></div></div>
+      <div class="card" style="margin-bottom:14px"><div class="flex between items-center"><div class="flex items-center gap"><div class="row-icon i-amber">3</div><div><div style="font-weight:800">Chapter 3: Coordinate Geometry</div><div style="font-size:12px;color:var(--text-3)">5 lessons · 2 videos · draft quiz</div></div></div><div class="flex gap"><span class="pill pill-amber">Draft</span><button class="btn btn-ghost btn-sm">Edit</button></div></div></div>
+    </section>
+
+    <!-- Admin Billing -->
+    <section class="screen" data-screen="a-billing">
+      <div class="page-head"><div><div class="title">💳 Billing</div><div class="sub">Manage your school's subscription and invoices.</div></div></div>
+      <div class="grid grid-2-3">
+        <div class="hero-card" style="margin:0"><div class="greet">CURRENT PLAN</div><div class="name">Bodhira Pro 🚀</div><div class="tagline">Up to 500 students · All modules unlocked · Priority support.</div><div class="stat-grid"><div class="stat-cell"><div class="label">MONTHLY</div><div class="value">₹4,999</div></div><div class="stat-cell"><div class="label">SEATS USED</div><div class="value">3 / 500</div></div><div class="stat-cell"><div class="label">NEXT BILLING</div><div class="value" style="font-size:18px">Jul 1, 2026</div></div></div><button class="btn btn-primary mt">Manage Subscription</button></div>
+        <div class="card card-pad-lg"><div class="section-head"><h2>Payment Method</h2></div><div class="row-card" style="box-shadow:none;margin:0"><div class="row-icon i-blue">💳</div><div class="row-body"><div class="t" style="font-size:14px">Visa ending 4242</div><div class="m">Expires 08/27</div></div></div><button class="btn btn-ghost btn-sm btn-block mt">Update Card</button></div>
+      </div>
+      <div class="section"><div class="section-head"><h2>Recent Invoices</h2></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Invoice</th><th>Date</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td style="font-weight:700">#INV-2026-006</td><td>Jun 1, 2026</td><td>₹4,999</td><td><span class="pill pill-green">Paid</span></td><td><span style="color:var(--primary-dark);font-weight:700;cursor:pointer">Download</span></td></tr>
+            <tr><td style="font-weight:700">#INV-2026-005</td><td>May 1, 2026</td><td>₹4,999</td><td><span class="pill pill-green">Paid</span></td><td><span style="color:var(--primary-dark);font-weight:700;cursor:pointer">Download</span></td></tr>
+            <tr><td style="font-weight:700">#INV-2026-004</td><td>Apr 1, 2026</td><td>₹4,999</td><td><span class="pill pill-green">Paid</span></td><td><span style="color:var(--primary-dark);font-weight:700;cursor:pointer">Download</span></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="foot-note">Bodhira LMS · Enterprise Web UI Kit — Student · Teacher · Parent · Admin. Brand tokens mirror <code>/assets/app-web/styles.css</code>. Prototype: all interactions are visual.</div>
+
+<script>
+function setRole(role){
+  document.querySelectorAll('.role-tab').forEach(t=>t.classList.toggle('active',t.dataset.role===role));
+  document.querySelectorAll('.app-shell').forEach(s=>s.classList.toggle('active',s.dataset.shell===role));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function go(role,screen,el,activateNav){
+  const shell=document.querySelector('.app-shell[data-shell="'+role+'"]');
+  shell.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.dataset.screen===screen));
+  if(el){
+    shell.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));
+    el.classList.add('active');
+  } else if(activateNav){
+    // highlight the originating nav when jumping to a sub-screen
+    shell.querySelectorAll('.nav-link').forEach(n=>{
+      if(n.getAttribute('onclick')&&n.getAttribute('onclick').includes("'"+activateNav+"'"))n.classList.add('active');
+      else n.classList.remove('active');
+    });
+  }
+  document.querySelector('.app-shell.active .main').scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>

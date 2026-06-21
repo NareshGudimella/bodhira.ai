@@ -1,0 +1,544 @@
+@use "../utilities" as *;
+
+/**----------------------------------------
+START: Home 30 CSS
+----------------------------------------*/
+
+//video-section-30
+.video-section-30 {
+    background-color: #F2F4F7;
+    position: relative;
+
+    .shapes {
+        .shape-1 {
+            position: absolute;
+            width: 1784px;
+            height: 1541px;
+            top: -406px;
+            left: -709px;
+            background: radial-gradient(80.61% 80.61% at 50% 19.39%, rgba(7, 166, 152, 0.2) 0%, rgba(7, 166, 152, 0) 85.76%);
+            filter: blur(125px);
+        }
+
+        .shape-2 {
+            position: absolute;
+            width: 1694px;
+            height: 1463px;
+            top: 490px;
+            left: 1052px;
+            background: radial-gradient(80.61% 80.61% at 50% 19.39%, rgba(7, 166, 152, 0.2) 0%, rgba(7, 166, 152, 0) 85.76%);
+            filter: blur(125px);
+        }
+
+        .shape-3 {
+            position: absolute;
+            top: 108px;
+            left: 82px;
+
+            @include breakpoint(md) {
+                display: none;
+            }
+        }
+
+        .shape-4 {
+            position: absolute;
+            top: 65px;
+            right: -18px;
+
+            @include breakpoint(md) {
+                display: none;
+            }
+        }
+    }
+
+    .video-wrap {
+        padding: 10px 10px 10px 10px;
+        margin-bottom: 20px;
+
+        .video-img {
+            height: 600px;
+
+            @include breakpoint(sm) {
+                height: 350px;
+            }
+        }
+    }
+
+    .video-item {
+        background: #FFFFFF;
+        box-shadow: 0px 8px 40px 8px rgba(56, 76, 100, 0.04);
+        border-radius: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 27px 0;
+        position: relative;
+
+        .icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(7, 166, 152, 0.13);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+
+            img {
+                width: auto;
+            }
+        }
+
+        .title {
+            font-family: 'Outfit';
+            font-style: normal;
+            font-weight: 500;
+            font-size: 20px;
+            line-height: 25px;
+            color: #162726;
+        }
+    }
+}
+
+//feature-section-30
+.feature-section-30 {
+    position: relative;
+    overflow: hidden;
+
+    .shapes {
+        .shape-1 {
+            position: absolute;
+            top: -255px;
+            left: 0;
+
+            @include breakpoint(xxl) {
+                top: 0;
+            }
+
+            @include breakpoint(xl) {
+                display: none;
+            }
+        }
+    }
+}
+
+//cta-section-30
+.cta-section-30 {
+    position: relative;
+    overflow: hidden;
+
+    .overlay {
+        background: rgba(9, 21, 36, 0.75);
+    }
+
+    .shapes {
+        .shape-1 {
+            position: absolute;
+            top: -170px;
+            left: -313px;
+
+            @include breakpoint(sm) {
+                display: none;
+            }
+        }
+
+        .shape-2 {
+            position: absolute;
+            width: 796px;
+            height: 796px;
+            background: #07A698;
+            filter: blur(275px);
+            top: 188px;
+            right: -444px;
+        }
+
+        .shape-3 {
+            position: absolute;
+            top: 40px;
+            right: 27px;
+            width: 533px;
+            height: 316px;
+            background: #07A698;
+            mix-blend-mode: color;
+            filter: blur(50px);
+
+            @include breakpoint(sm) {
+                display: none;
+            }
+        }
+    }
+}
+
+//hero-section-30
+.hero-section-30 {
+    background-color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        content: '';
+        background: linear-gradient(90deg, #D1EDED 35.84%, rgba(209, 237, 237, 0) 59.45%);
+    }
+
+    .shapes {
+        .home-30-color-shape-1 {
+            position: absolute;
+            width: 854px;
+            height: 854px;
+            left: -326px;
+            top: -313px;
+            background: radial-gradient(80.61% 80.61% at 50% 19.39%, rgba(7, 166, 152, 0.4) 0%, rgba(7, 166, 152, 0) 85.76%);
+            filter: blur(60px);
+        }
+
+        .home-30-shape-1 {
+            position: absolute;
+            left: -90px;
+            top: 60px;
+
+            @include breakpoint(md) {
+                display: none;
+            }
+        }
+
+        .home-30-shape-2 {
+            position: absolute;
+            left: 150px;
+            bottom: -25px;
+        }
+
+        .home-30-shape-3 {
+            position: absolute;
+            left: 826px;
+            top: -60px;
+
+            @include breakpoint(md) {
+                display: none;
+            }
+        }
+
+        .home-30-shape-4 {
+            position: absolute;
+            left: 724px;
+            bottom: -76px;
+
+            @include breakpoint(md) {
+                display: none;
+            }
+        }
+    }
+
+    .hero-content {
+        position: relative;
+    }
+}
+
+//about-30
+.about-section-30 {
+    background-color: #162726;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+
+    .shapes {
+        .shape-1 {
+            position: absolute;
+            width: 529px;
+            height: 529px;
+            top: -295px;
+            left: -234px;
+            background: #07A698;
+            filter: blur(275px);
+            z-index: -1;
+        }
+
+        .shape-2 {
+            position: absolute;
+            width: 727px;
+            height: 727px;
+            top: 432px;
+            right: -107px;
+            background: #07A698;
+            filter: blur(275px);
+            z-index: -1;
+        }
+    }
+
+    .about-30-thumb {
+        .title {
+            font-family: 'Outfit';
+            font-style: normal;
+            font-weight: 500;
+            font-size: 120px;
+            line-height: 131px;
+            color: #FFFFFF;
+            margin-bottom: 64px;
+
+            @include breakpoint(lg) {
+                font-size: 80px;
+                line-height: 90px;
+            }
+        }
+
+        .media {
+            max-width: 378px;
+            width: 100%;
+
+            img {
+                border-radius: 20px;
+                object-fit: cover;
+            }
+        }
+    }
+
+    .about-30-content {
+        .dec {
+            font-family: 'Outfit';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 24px;
+            line-height: 34px;
+            color: #FFFFFF;
+            margin-bottom: 0;
+
+            @include breakpoint(md) {
+                font-size: 18px;
+                line-height: 28px;
+            }
+        }
+
+        .ed-primary-btn {
+            margin-top: 40px;
+        }
+
+        .about-30-counter-wrap {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            row-gap: 10px;
+            margin-top: 60px;
+
+            .about-30-counter-item {
+                .title {
+                    font-family: 'Outfit';
+                    font-style: normal;
+                    font-weight: 500;
+                    font-size: 64px;
+                    line-height: 74px;
+                    color: #FFFFFF;
+                    border-bottom: 1px solid #D9D9D9;
+                    padding-bottom: 11px;
+                    margin-bottom: 22px;
+
+                    span {
+                        font-family: 'Outfit';
+                        font-style: normal;
+                        font-weight: 500;
+                        font-size: 64px;
+                        line-height: 74px;
+                        color: #FFFFFF;
+                        margin-bottom: 0;
+                    }
+                }
+
+                .dec {
+                    font-family: 'Outfit';
+                    font-style: normal;
+                    font-weight: 400;
+                    font-size: 16px;
+                    line-height: 26px;
+                    color: #FFFFFF;
+                    margin-bottom: 0;
+                }
+            }
+        }
+    }
+}
+
+//blog-30-section
+.blog-30-section {
+    .blog-30-item {
+        background: #F2F4F7;
+        border-radius: 15px;
+        padding: 20px;
+
+        .thumb {
+            img {
+                width: 100%;
+                height: 100%;
+                border-radius: 10px;
+                object-fit: cover;
+            }
+        }
+
+        .content {
+            padding: 30px 20px 20px 20px;
+
+            @include breakpoint(sm) {
+                padding: 30px 0 20px 0;
+            }
+
+            .title {
+                margin-bottom: 27px;
+                padding-bottom: 30px;
+                border-bottom: 1px dashed #C1C6CD;
+
+                a {
+                    font-family: 'Outfit';
+                    font-style: normal;
+                    font-weight: 600;
+                    font-size: 24px;
+                    line-height: 34px;
+                    color: #162726;
+                    transition: all 0.3s ease-in-out;
+
+                    @include breakpoint(md) {
+                        font-size: 18px;
+                        line-height: 28px;
+                    }
+
+                    &:hover {
+                        color: #07A698;
+                    }
+                }
+            }
+
+            .author-wrap {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                row-gap: 10px;
+
+                .author-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 15px;
+                    flex-wrap: wrap;
+
+                    img {
+                        width: 50px;
+                        height: 50px;
+                        border-radius: 50%;
+                        object-fit: cover;
+                    }
+
+                    .text {
+                        .title {
+                            font-family: 'Outfit';
+                            font-style: normal;
+                            font-weight: 600;
+                            font-size: 20px;
+                            line-height: 25px;
+                            color: #162726;
+                            margin-bottom: 0;
+                            padding-bottom: 0;
+                            border-bottom: 0;
+                        }
+
+                        p {
+                            font-family: 'Outfit';
+                            font-style: normal;
+                            font-weight: 400;
+                            font-size: 16px;
+                            line-height: 20px;
+                            color: #6C706F;
+                            margin-bottom: 0;
+                        }
+                    }
+                }
+
+                p {
+                    font-family: 'Outfit';
+                    font-style: normal;
+                    font-weight: 400;
+                    font-size: 16px;
+                    line-height: 20px;
+                    color: #6C706F;
+
+                    i {
+                        color: #07A698;
+                        padding-right: 8px;
+                    }
+                }
+            }
+        }
+    }
+
+    .ed-primary-btn {
+        width: fit-content;
+        margin: 50px auto 0 auto;
+    }
+}
+
+.pb-240 {
+    padding-bottom: 240px;
+
+    @include breakpoint(xl) {
+        padding-bottom: 120px;
+    }
+    @include breakpoint(md) {
+        padding-bottom: 70px;
+    }
+
+    @include breakpoint(sm) {
+        padding-bottom: 60px;
+    }
+}
+
+//footer-30
+.footer-30 {
+    background-color: #FFFFFF;
+    position: relative;
+
+    @include breakpoint(xxl) {
+        background-color: #EBF3F2;
+    }
+
+    .shaeps {
+        .footer-main-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            z-index: -1;
+
+            @include breakpoint(xxl) {
+                display: none;
+            }
+        }
+    }
+
+    .copyright-content {
+        p {
+            color: #162726;
+        }
+    }
+
+    .footer-widget {
+        .widget-header {
+            color: #162726;
+
+            &::before {
+                background-color: #07A698;
+            }
+        }
+
+        .footer-list {
+            li {
+                a {
+                    color: #162726;
+
+                    &::before {
+                        color: #07A698 !important;
+                    }
+                }
+            }
+        }
+    }
+}

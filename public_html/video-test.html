@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Video isolation test</title>
+<style>
+  body { font-family: sans-serif; padding: 24px; background:#111; color:#fff; }
+  pre { background:#000; padding:8px; overflow:auto; font-size:11px; }
+  video { width: 720px; max-width: 100%; background:#000; }
+  .log { margin-top:14px; }
+  .log div { padding:4px 8px; border-bottom:1px solid #333; font-size:13px; }
+  .log div.err { color:#fca5a5; }
+  .log div.ok  { color:#86efac; }
+</style>
+</head>
+<body>
+<h1>Direct video test (no Laravel page, no CSP from our app)</h1>
+<p>If this plays, the file + server are fine and the issue is in the lesson page. If it doesn't, look at the log below.</p>
+
+<video id="v" controls preload="metadata">
+  <source src="/media/lessons/16/ytdown-youtube-chuchu-tv-classics-numbers-song-learn-to-media-jt0mmzcj2vw-002-720p-1-24MLhcH3.mp4" type="video/mp4">
+</video>
+
+<div class="log" id="log"></div>
+
+<script>
+const v = document.getElementById('v');
+const log = document.getElementById('log');
+function add(msg, cls) {
+  const d = document.createElement('div');
+  d.textContent = msg;
+  if (cls) d.className = cls;
+  log.appendChild(d);
+}
+['loadstart','durationchange','loadedmetadata','loadeddata','canplay','canplaythrough','playing','waiting','suspend','stalled','progress','error','abort','emptied'].forEach(ev => {
+  v.addEventListener(ev, () => {
+    let extra = '';
+    if (ev === 'error' && v.error) {
+      const codes = { 1: 'MEDIA_ERR_ABORTED', 2: 'MEDIA_ERR_NETWORK', 3: 'MEDIA_ERR_DECODE', 4: 'MEDIA_ERR_SRC_NOT_SUPPORTED' };
+      extra = ' code=' + v.error.code + ' (' + codes[v.error.code] + ') msg="' + (v.error.message || 'no message') + '"';
+    } else if (ev === 'loadedmetadata') {
+      extra = ' duration=' + v.duration.toFixed(2) + 's, ' + v.videoWidth + 'x' + v.videoHeight;
+    } else if (ev === 'progress' && v.buffered.length) {
+      extra = ' buffered=' + v.buffered.end(v.buffered.length - 1).toFixed(2) + 's';
+    }
+    add(new Date().toISOString().slice(11,23) + ' · ' + ev + extra, ev === 'error' ? 'err' : (ev === 'loadedmetadata' || ev === 'canplay' ? 'ok' : ''));
+  });
+});
+
+// Also test fetch directly
+add('JS started');
+fetch('/media/lessons/16/ytdown-youtube-chuchu-tv-classics-numbers-song-learn-to-media-jt0mmzcj2vw-002-720p-1-24MLhcH3.mp4', {
+  method: 'HEAD'
+}).then(r => add('HEAD response: HTTP ' + r.status + ' · Accept-Ranges=' + r.headers.get('accept-ranges') + ' · Content-Type=' + r.headers.get('content-type') + ' · Content-Length=' + r.headers.get('content-length'), 'ok'))
+  .catch(e => add('HEAD failed: ' + e.message, 'err'));
+</script>
+</body>
+</html>

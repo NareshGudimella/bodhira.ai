@@ -1,0 +1,1335 @@
+@use "../utilities" as *;
+
+/**----------------------------------------
+START: Home 25 CSS
+----------------------------------------*/
+
+//hero-section-25
+.hero-section-25 {
+    background-color: #052D2A;
+    padding: 154px 0 126px 0;
+
+    @include breakpoint(md) {
+        padding: 80px 0 80px 0;
+    }
+
+    @include breakpoint(sm) {
+        padding: 80px 0 30px 0;
+    }
+
+    .shapes {
+        .shape-1 {
+            position: absolute;
+            top: -70px;
+            left: -80px;
+            z-index: -1;
+        }
+
+        .shape-2 {
+            position: absolute;
+            bottom: 35px;
+            left: -30px;
+            top: inherit;
+            z-index: -1;
+        }
+
+        .shape-3 {
+            position: absolute;
+            bottom: -133px;
+            left: 628px;
+            top: inherit;
+            z-index: -1;
+        }
+
+        .shape-4 {
+            position: absolute;
+            bottom: -31px;
+            left: 816px;
+            top: inherit;
+            z-index: -1;
+        }
+
+        .shape-5 {
+            position: absolute;
+            top: -107px;
+            right: -253px;
+            z-index: 0;
+        }
+
+        .shape-6 {
+            position: absolute;
+            width: 935px;
+            height: 935px;
+            left: 925px;
+            top: -336px;
+            background: #07A698;
+            filter: blur(175px);
+            z-index: -1;
+        }
+    }
+
+    .hero-content-25 {
+        .section-heading {
+            .sub-heading {}
+
+            .section-title {
+                font-family: 'Outfit';
+                font-style: normal;
+                font-weight: 600;
+                font-size: 60px;
+                line-height: 70px;
+                color: #FFFFFF;
+
+                @include breakpoint(sm) {
+                    font-size: 30px;
+                    line-height: 40px;
+                }
+            }
+        }
+
+        p {
+            font-family: 'Outfit';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 18px;
+            line-height: 28px;
+            color: #B2B4B4;
+        }
+
+        .hero-btn-wrap {
+            .ed-primary-btn {}
+        }
+    }
+
+    .hero-img-wrap-25 {
+        position: absolute;
+        top: 75px;
+        right: 265px;
+
+        @include breakpoint(xxl) {
+            right: 41px;
+        }
+
+        @include breakpoint(lg) {
+            display: none;
+        }
+    }
+}
+
+//about-section-25 
+.about-section-25 {
+    .content-img-wrap-14 {
+        .content-img {
+            max-width: 596px;
+            width: 100%;
+
+            img {
+                border-radius: 30px;
+            }
+        }
+
+        .faq-text-box {
+            background-color: var(--ed-color-common-white);
+            border: 1px solid #07A698;
+            border-radius: 15px;
+            padding: 20px 25px 20px 25px;
+            position: absolute;
+            top: 80px;
+            left: -80px;
+
+            @include breakpoint(xl) {
+                left: 0;
+            }
+
+            @include breakpoint(sm) {
+                top: 20px;
+            }
+
+            .faq-thumb-list {
+                display: flex;
+                align-items: center;
+
+                li {
+                    height: 56px;
+                    width: 56px;
+                    @include flex-center;
+                    border: 4px solid var(--ed-color-common-white);
+                    border-radius: 50%;
+
+                    &:not(:last-of-type) {
+                        margin-right: -23px;
+                    }
+
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                    }
+
+                    &.number {
+                        background-color: var(--ed-color-theme-primary);
+                        color: var(--ed-color-common-white);
+                        font-weight: 600;
+                    }
+                }
+            }
+
+            .student {
+                margin-top: 5px;
+                margin-bottom: 0;
+                font-family: 'Outfit';
+                font-style: normal;
+                font-weight: 500;
+                font-size: 16px;
+                line-height: 20px;
+                color: #162726;
+            }
+        }
+
+        .star-text-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid #07A698;
+            border-radius: 15px;
+            background-color: #FFFFFF;
+            padding: 20px 50px 20px 20px;
+            position: absolute;
+            bottom: 148px;
+            left: -50px;
+
+            @include breakpoint(xl) {
+                left: 0;
+            }
+
+            @include breakpoint(sm) {
+                bottom: 20px;
+            }
+
+            .icon {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 19px 18px;
+                background: #07A698;
+                border-radius: 7px;
+                width: 63px;
+                height: 63px;
+
+                i {
+                    color: #fff;
+                    font-size: 24px;
+                }
+            }
+
+            .text {
+                h5 {
+                    font-family: 'Outfit';
+                    font-style: normal;
+                    font-weight: 700;
+                    font-size: 24px;
+                    line-height: 30px;
+                    color: #162726;
+                    margin-bottom: 0;
+                }
+
+                span {
+                    font-family: 'Outfit';
+                    font-style: normal;
+                    font-weight: 400;
+                    font-size: 16px;
+                    line-height: 20px;
+                    color: #6C706F;
+                    margin-bottom: 0;
+                }
+            }
+        }
+    }
+
+    .content-info {
+        margin-left: 0;
+    }
+}
+
+//feature-25 
+.feature-25 {
+    position: relative;
+
+    // padding-top: 300px;
+    // padding-bottom: 300px;
+    .bg-shape-1 {
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        width: 1280px;
+        height: 726px;
+        position: absolute;
+        top: 61.5%;
+        left: 50%;
+        z-index: -1;
+        transform: translate(-50%, -50%);
+
+        @include breakpoint(xl) {
+            width: 100%;
+        }
+
+        @include breakpoint(lg) {
+            display: none;
+        }
+    }
+
+    .feature-25-wrapper {
+        margin-top: 70px;
+        margin-bottom: 254px;
+        margin-left: 279px;
+
+        @include breakpoint(lg) {
+            margin-left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0;
+        }
+
+        .feature-25-item {
+            background-color: #fff;
+            padding: 101px 56px;
+            max-width: 500px;
+            width: 100%;
+            height: 500px;
+            border-radius: 50%;
+            text-align: center;
+            box-shadow: 0px 13px 69px rgba(11, 17, 36, 0.12);
+
+            @media only screen and (max-width: 523px) {
+                max-width: 100%;
+                width: 100%;
+                height: 100%;
+                border-radius: 0;
+                border-radius: 15px;
+                padding: 40px 20px;
+            }
+
+            .icon {
+                margin-bottom: 32px;
+            }
+
+            .title {
+                font-family: 'Outfit';
+                font-style: normal;
+                font-weight: 700;
+                font-size: 24px;
+                line-height: 30px;
+                color: #162726;
+                margin-bottom: 7px;
+            }
+
+            .dec {
+                font-family: 'Outfit';
+                font-style: normal;
+                font-weight: 400;
+                font-size: 16px;
+                line-height: 26px;
+                color: #6C706F;
+                margin-bottom: 22px;
+
+                @media only screen and (max-width: 523px) {
+                    br {
+                        display: none;
+                    }
+                }
+            }
+        }
+    }
+}
+
+//contact-25
+.contact-25 {
+    @include background;
+    // width: 100%;
+    // height: 100%;
+    padding: 120px 0;
+    margin: 0 40px;
+    border-radius: 30px;
+
+    @include breakpoint(md) {
+        padding: 150px 0;
+    }
+
+    @include breakpoint(sm) {
+        margin: 0 10px;
+    }
+
+    .contact-25-item-wrapper {
+        background: #FFFFFF;
+        border-radius: 20px;
+        padding: 68px 60px 46px 48px;
+
+        @include breakpoint(sm) {
+            padding: 35px 25px 35px 25px;
+        }
+
+        .title {
+            font-family: 'Outfit';
+            font-style: normal;
+            font-weight: 600;
+            font-size: 30px;
+            line-height: 38px;
+            color: #162726;
+            margin-bottom: 0;
+        }
+
+        .request-form {
+            .form-group {
+                .form-item {
+                    &:focus {
+                        box-shadow: none;
+                        border-color: transparent;
+                    }
+
+                    .form-control {
+                        background-color: transparent;
+                        border-radius: 0;
+                        border: 0;
+                        border-bottom: 1px solid #E0E5EB;
+                        padding: 35px 0 18px 0;
+                        font-family: 'Outfit';
+                        font-style: normal;
+                        font-weight: 500;
+                        font-size: 18px;
+                        line-height: 23px;
+                        color: #162726;
+
+                        &::placeholder {
+                            font-family: 'Outfit';
+                            font-style: normal;
+                            font-weight: 500;
+                            font-size: 18px;
+                            line-height: 23px;
+                            color: #162726;
+                        }
+
+                        &:focus {
+                            box-shadow: none;
+                        }
+                    }
+
+                    .address {}
+                }
+            }
+        }
+
+        .ed-primary-btn {
+            width: 100%;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+}
+
+//course-section-25 
+.choose-section-25 {
+    position: relative;
+    background-color: #E7ECF0;
+    overflow: hidden;
+    z-index: 1;
+
+    .shapes {
+        .shape-1 {
+            position: absolute;
+            width: 1190px;
+            height: 1190px;
+            left: 365px;
+            bottom: -712px;
+            z-index: -1;
+
+            @include breakpoint(xl) {
+                display: none;
+            }
+        }
+    }
+
+    .choose-section-25-wrapper {
+        padding-top: 40px;
+
+        @include breakpoint(md) {
+            padding-top: 0;
+        }
+    }
+
+    .choose-item-25 {
+        background: #FFFFFF;
+        box-shadow: 0px 21px 44px rgba(12, 35, 54, 0.07);
+        border-radius: 25px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 60px 76px 52px 76px;
+
+        @include breakpoint(xl) {
+            padding: 40px 30px 40px 30px;
+        }
+
+        @include breakpoint(sm) {
+            padding: 40px 19px 40px 19px;
+        }
+
+        .icon {
+            margin-bottom: 36px;
+        }
+
+        .title {
+            font-family: 'Outfit';
+            font-style: normal;
+            font-weight: 500;
+            font-size: 60px;
+            line-height: 76px;
+            color: #162726;
+            margin-bottom: 0;
+        }
+
+        p {
+            font-family: 'Outfit';
+            font-style: normal;
+            font-weight: 600;
+            font-size: 18px;
+            line-height: 23px;
+            color: #162726;
+            text-transform: uppercase;
+            margin-bottom: 0;
+        }
+    }
+
+    .choose-item-25-top {
+        margin-top: -40px;
+
+        @include breakpoint(md) {
+            margin-top: 0;
+        }
+    }
+}
+
+//content-section-25 
+.content-section-25 {
+    .content-wrap-8 {
+        .content-img-8 {
+            height: 435px;
+            max-width: 519px;
+            box-shadow: none;
+            border-radius: 20px;
+            border: none;
+        }
+    }
+
+    .content-info-8 {
+        padding-left: 26px;
+    }
+}
+
+//sponsor-25 
+.sponsor-25 {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+
+    .sponsor-wrapper-25 {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 40px 60px 40px 40px;
+        background-color: #F2F4F7;
+        border-radius: 15px;
+        justify-content: space-between;
+
+        @include breakpoint(lg) {
+            display: block;
+        }
+
+        .shapes {
+            .shape-1 {
+                position: absolute;
+                width: 461px;
+                height: 461px;
+                left: -149px;
+                top: -459px;
+                background: #07A698;
+                filter: blur(175px);
+            }
+
+            .shape-2 {
+                position: absolute;
+                width: 461px;
+                height: 461px;
+                right: -149px;
+                bottom: -459px;
+                background: #07A698;
+                filter: blur(175px);
+                z-index: 1;
+            }
+        }
+
+        .sponsor-content-25 {
+            z-index: 3;
+
+            @include breakpoint(xxl) {
+                margin-bottom: 30px;
+            }
+
+            .section-heading {
+                margin-bottom: 24px;
+            }
+
+            p {
+                font-family: 'Outfit';
+                font-style: normal;
+                font-weight: 400;
+                font-size: 16px;
+                line-height: 26px;
+                color: #6C706F;
+                margin-bottom: 0;
+            }
+        }
+
+        .sponsor-item-wrapper {
+            background: #FFFFFF;
+            border: 1px solid #E0E5EB;
+            border-radius: 15px;
+            z-index: 1;
+
+            @include breakpoint(lg) {
+                display: inline-block;
+            }
+
+            .sponsor-item-wrap {
+                display: flex;
+
+                @media screen and (max-width: 545px) {
+                    display: block;
+                }
+
+                &:last-child {
+                    border-radius: 0;
+                    border-bottom: 0;
+                }
+
+                .sponsor-item-25 {
+                    padding: 38px;
+                    border-right: 1px solid #E0E5EB;
+                    border-bottom: 1px solid #E0E5EB;
+                }
+
+                .sponsor-item-25-p {
+                    padding: 38px 35px 38px 23px;
+                    border-bottom: 0;
+                }
+
+                .sponsor-item-25-l {
+                    padding: 38px 35px 38px 47px;
+                    border-bottom: 0;
+                }
+
+                .sponsor-item-25-r {
+                    padding: 38px 35px 38px 47px;
+                    border-right: 0;
+                }
+
+                .sponsor-item-25-l-l {
+                    border-bottom: 0;
+                    border-right: 0;
+                }
+            }
+        }
+    }
+}
+
+//h-25-blog-section 
+.h-25-blog-section {
+    .h-22-blog-card {
+        background-color: #FFFFFF;
+
+        .h-22-blog-thumb {
+            padding: 0;
+
+            img {
+                border-radius: 15px 15px 0px 0px;
+            }
+        }
+
+        .h-22-blog-wrap {
+            border: 1px solid #E0E5EB;
+            border-radius: 0px 0px 15px 15px;
+
+            .h-22-blog-content {
+                .h-22-blog-meta {
+                    border-bottom: 0;
+                    padding-bottom: 0;
+                }
+
+                .title {
+                    margin-top: 9px;
+                    margin-bottom: 9px;
+                }
+
+                p {
+                    margin-bottom: 21px;
+                }
+            }
+        }
+    }
+}
+
+//featur-course-23 
+.featur-course-25 {
+    background-color: var(--ed-color-common-white);
+
+    .course-item {
+        padding-top: 10px;
+        transition: all 0.3s ease-in-out;
+        border-radius: 15px;
+
+        &:hover {
+            .course-thumb {
+
+                height: 150px !important;
+
+                img {
+                    transform: scale(1);
+                }
+            }
+
+            .feature-hover-content {
+                visibility: visible;
+                opacity: 1;
+                height: auto;
+                padding-top: 22px;
+                margin-top: 8px;
+            }
+        }
+
+        .course-thumb-wrap {
+            padding: 0 10px;
+
+            .course-thumb {
+                position: relative;
+                overflow: visible;
+                height: 240px;
+                transition: all 0.3s ease;
+
+                img {
+                    border-radius: 15px;
+
+                }
+            }
+        }
+
+        .course-content {
+            border-bottom: 0;
+
+            .feature-dolar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 12px;
+
+                .features {
+                    a {
+                        font-family: 'Outfit';
+                        font-style: normal;
+                        font-weight: 700;
+                        font-size: 14px;
+                        line-height: 16px;
+                        color: #07A698;
+                        background: rgba(7, 166, 152, 0.1);
+                        border-radius: 100px;
+                        padding: 4px 16px;
+                        margin-bottom: 0;
+                    }
+                }
+
+                .dolars {
+                    h4 {
+                        font-family: 'Outfit';
+                        font-style: normal;
+                        font-weight: 700;
+                        font-size: 20px;
+                        line-height: 25px;
+                        color: #07A698;
+                        margin-bottom: 0;
+                    }
+                }
+            }
+
+            .title {
+                margin-bottom: 22px;
+            }
+        }
+
+        .course-list {
+            margin-bottom: 0;
+
+            li {
+                display: inline-flex;
+                align-items: center;
+                font-size: 16px;
+                font-weight: 400;
+                column-gap: 7px;
+
+                &:not(:last-of-type) {
+                    margin-right: 20px;
+                }
+
+                i {
+                    font-size: 14px;
+                }
+            }
+        }
+
+        .feature-hover-content {
+            border-top: 1px solid #E0E5EB;
+            visibility: hidden;
+            opacity: 0;
+            height: 0;
+            margin-top: 0;
+            padding-top: 0;
+            transition: height 9s ease-in-out;
+
+            p {
+                font-family: 'Outfit';
+                font-style: normal;
+                font-weight: 400;
+                font-size: 16px;
+                line-height: 26px;
+                color: #6C706F;
+                margin-bottom: 0;
+            }
+
+            a {
+                margin-top: 22px;
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+        }
+
+        .course-author-box {
+            border-bottom: 1px solid #E0E5EB;
+            padding-bottom: 25px;
+            margin-bottom: 17px;
+            @include flex-vertical-center;
+            justify-content: space-between;
+            column-gap: 15px;
+            flex-wrap: wrap;
+            row-gap: 10px;
+
+            .course-author {
+                display: grid;
+                align-items: center;
+                grid-template-columns: 45px 1fr;
+                grid-gap: 10px;
+
+                .author-img {
+                    height: 45px;
+                    width: 45px;
+                    @include flex-center;
+                    border-radius: 50%;
+
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                    }
+                }
+
+                .author-info {
+                    .name {
+                        font-size: 18px;
+                        font-weight: 500;
+                        margin-bottom: 0;
+                        line-height: 1;
+                    }
+
+                    span {
+                        color: var(--ed-color-theme-primary);
+                        font-size: 13px;
+                        font-weight: 400;
+                        line-height: 1;
+                    }
+                }
+            }
+
+            .course-review {
+                li {
+                    display: inline-flex;
+
+                    i {
+                        color: #F8BC24;
+                    }
+
+                    &.point {
+                        margin-left: 5px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/*latest-testimonial area start*/
+.testimonial {
+    &__area {
+        position: relative;
+        overflow: hidden;
+        padding-top: 286px;
+        padding-bottom: 220px;
+
+        .section-heading {
+            margin-bottom: 50px;
+
+            @include breakpoint(md) {
+                margin-bottom: 20px;
+            }
+        }
+
+        .shapes {
+            img {
+                transition: all 0.3s ease;
+                border: 15px solid transparent;
+                border-radius: 50%;
+
+                @include breakpoint(md) {
+                    border: 5px solid transparent;
+                }
+            }
+
+            // ACTIVE state lives on the shape DIV, styles apply to its img
+            >div.active img {
+                border-color: #07A698;
+                transform: scale(1.1);
+                box-shadow: 0 0 0 6px rgba(7, 166, 152, .15), 0 8px 20px rgba(7, 166, 152, .25);
+            }
+
+            .shape-1 {
+                position: absolute;
+                top: 422px;
+                left: 48px;
+                z-index: 2;
+
+                @include breakpoint(xxl) {
+                    top: 700px;
+                    left: 130px;
+                }
+
+                @include breakpoint(md) {
+                    width: 95px;
+                    top: 840px;
+                    left: 7px;
+                }
+            }
+
+            .shape-2 {
+                position: absolute;
+                top: 368px;
+                left: 429px;
+                z-index: 2;
+
+                @include breakpoint(xxl) {
+                    top: 800px;
+                    left: 500px;
+                }
+
+                @include breakpoint(md) {
+                    top: 843px;
+                    left: 110px;
+                    width: 95px;
+                }
+            }
+
+            .shape-3 {
+                position: absolute;
+                top: 154px;
+                left: 524px;
+                z-index: 2;
+
+                @include breakpoint(xxl) {
+                    top: 154px;
+                    left: 124px;
+                }
+
+                @include breakpoint(md) {
+                    width: 95px;
+                    left: 7px;
+                }
+            }
+
+            .shape-4 {
+                position: absolute;
+                top: 327px;
+                right: 352px;
+                z-index: 2;
+
+                @include breakpoint(xxl) {
+                    top: 50px;
+                    left: 452px;
+                }
+
+                @include breakpoint(md) {
+                    width: 95px;
+                    top: 154px;
+                    left: 110px;
+                }
+            }
+
+            .shape-5 {
+                position: absolute;
+                top: 286px;
+                right: 84px;
+                z-index: 2;
+
+                @include breakpoint(xxl) {
+                    top: 213px;
+                }
+
+                @include breakpoint(md) {
+                    width: 95px;
+                    top: 155px;
+                    right: 9px;
+                }
+            }
+
+            .shape-6 {
+                position: absolute;
+                top: 658px;
+                right: 119px;
+                z-index: 2;
+
+                @include breakpoint(md) {
+                    top: 843px;
+                    right: 9px;
+                    width: 95px;
+                }
+            }
+        }
+    }
+
+    &__content {
+        p {
+            font-family: 'Outfit';
+            font-style: normal;
+            font-weight: 500;
+            font-size: 24px;
+            line-height: 34px;
+            color: #162726;
+            margin-bottom: 34px;
+
+            @include breakpoint(md) {
+                font-size: 19px;
+                margin-bottom: 14px;
+            }
+        }
+
+        .wrapper-content {
+            display: flex;
+            align-items: start;
+            gap: 30px;
+            justify-content: center;
+
+            .quite {
+                margin-top: 8px;
+            }
+
+            .content-text {
+                h4 {
+                    font-family: 'Outfit';
+                    font-style: normal;
+                    font-weight: 600;
+                    font-size: 30px;
+                    line-height: 38px;
+                    color: #162726;
+                    margin-bottom: 0;
+                }
+
+                span {
+                    font-family: 'Outfit';
+                    font-style: normal;
+                    font-weight: 500;
+                    font-size: 16px;
+                    line-height: 20px;
+                    color: #6C706F;
+                    margin-left: -12px;
+                }
+
+                .course-review {
+                    display: flex;
+                    align-items: center;
+                    gap: 5px;
+                    justify-content: start;
+                    margin-top: 14px;
+
+                    li {
+                        list-style: none;
+
+                        i {
+                            color: #07A698;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    &-buttons {
+        .testimonial-prev {
+            position: absolute;
+            left: 0;
+            top: 0;
+            transform: translate(50%, 0);
+            z-index: 99;
+            font-size: 25px;
+            color: #b3bbb5;
+            transition: .3s;
+        }
+
+        .testimonial-next {
+            position: absolute;
+            right: 10px;
+            top: 0;
+            transform: translate(50%, 0);
+            z-index: 99;
+            font-size: 25px;
+            color: #b3bbb5;
+            transition: .3s;
+        }
+    }
+}
+
+.testi-carousel-wrap {
+
+    .thumb-carousel {
+        width: 110px;
+        margin: 0 auto;
+        padding-top: 10px;
+        overflow: visible;
+
+        .swiper-slide {
+            height: 110px;
+            width: 110px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    }
+
+    .testi-thumb {
+        border: 5px solid transparent;
+        height: 70px;
+        width: 70px;
+        border-radius: 50%;
+        cursor: pointer;
+        margin: 0 auto;
+
+        img {
+            border-radius: 50%;
+        }
+    }
+
+    .swiper-slide.swiper-slide-active {
+        .testi-thumb {
+            height: 100px;
+            width: 100px;
+            border: 5px solid red;
+            border-radius: 50%;
+            opacity: 1;
+        }
+    }
+}
+
+
+.marquee-container {
+    width: 100%;
+    overflow: visible;
+    padding: 20px 10px;
+    position: absolute;
+    z-index: 0;
+    top: 90px;
+    left: 0;
+
+    @include breakpoint(sm) {
+        display: none;
+    }
+}
+
+.marquee-container svg {
+    display: block;
+    overflow: visible;
+}
+
+.marquee-path {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+//footer-25
+.footer-25 {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+
+    .shapes {
+        .shape-4 {
+            position: absolute;
+            width: 1392px;
+            height: 843px;
+            top: -202px;
+            left: -222px;
+            background: radial-gradient(80.61% 80.61% at 50% 19.39%, rgba(7, 166, 152, 0.2) 0%, rgba(3, 20, 24, 0) 85.76%);
+            filter: blur(125px);
+            z-index: -1;
+
+            @include breakpoint(xl) {
+                display: none;
+            }
+        }
+
+        .shape-5 {
+            position: absolute;
+            top: 156px;
+            left: -36px;
+            z-index: -1;
+
+            @include breakpoint(xl) {
+                display: none;
+            }
+        }
+
+        .shape-6 {
+            position: absolute;
+            top: 193px;
+            right: -33px;
+            z-index: -1;
+
+            @include breakpoint(xl) {
+                display: none;
+            }
+        }
+    }
+
+    .footer-wrap {
+        .footer-widget {
+            p {
+                @include breakpoint(lg) {
+                    br {
+                        display: none;
+                    }
+                }
+            }
+
+            .customer-servise-25 {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                flex-wrap: wrap;
+                row-gap: 10px;
+                margin-bottom: 50px;
+
+                .customer-servise-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 37px;
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: 100px;
+                    padding: 10px 35px 10px 23px;
+                    position: relative;
+
+                    &::before {
+                        position: absolute;
+                        content: '';
+                        top: 0;
+                        left: 73px;
+                        width: 1px;
+                        height: 100%;
+                        background-color: rgba(255, 255, 255, 0.1);
+                    }
+
+                    .author-icon {
+                        i {
+                            font-size: 24px;
+                            color: #07A698;
+                        }
+                    }
+
+                    .content-author {
+                        span {
+                            font-family: 'Outfit';
+                            font-style: normal;
+                            font-weight: 400;
+                            font-size: 16px;
+                            line-height: 20px;
+                            color: #FFFFFF;
+                            margin-bottom: 0;
+                        }
+
+                        a {
+                            font-family: 'Outfit';
+                            font-style: normal;
+                            font-weight: 600;
+                            font-size: 22px;
+                            line-height: 28px;
+                            color: #FFFFFF;
+                            margin-bottom: 0;
+                            display: block;
+                            margin-top: 6px;
+                            transition: all 0.3s ease-in-out;
+
+                            &:hover {
+                                color: #07A698;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
+    .copyright-area {
+        .copyright-content {
+            justify-content: space-between !important;
+
+            p {
+                font-family: 'Outfit';
+                font-style: normal;
+                font-weight: 400;
+                font-size: 16px;
+                line-height: 20px;
+                color: #FFFFFF;
+                margin-bottom: 0;
+            }
+
+            ul {
+                display: flex;
+                align-items: center;
+                gap: 30px;
+                flex-wrap: wrap;
+                row-gap: 10px;
+
+                li {
+                    list-style: none;
+
+                    a {
+                        font-family: 'Outfit';
+                        font-style: normal;
+                        font-weight: 400;
+                        font-size: 16px;
+                        line-height: 20px;
+                        color: #FFFFFF;
+                        margin-bottom: 0;
+                    }
+                }
+            }
+        }
+    }
+
+}

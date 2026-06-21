@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bodhira LMS — Auth Web Screens</title>
+<link rel="stylesheet" href="library.css">
+</head>
+<body>
+
+<div class="mod-head">
+  <a class="back" href="index.html">← Library</a>
+  <div><div class="mh-title">🔐 Authentication</div><div class="mh-sub">Module 01 · 5 web screens</div></div>
+  <div class="spacer"></div>
+  <span class="mh-pill">Bodhira Web UI</span>
+</div>
+
+<div class="gallery">
+
+  <!-- 01.1 Splash -->
+  <div class="frame-cap"><span class="num">01.1</span><span class="t">Brand Splash</span><span class="s">App load / brand reveal</span></div>
+  <div class="frame">
+    <div class="frame-bar"><div class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><div class="url"><span class="lock">🔒</span> bodhira.ai</div></div>
+    <div class="frame-view"><div style="min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(60% 60% at 50% 40%,#3D1520,#1A0A0C);position:relative;overflow:hidden">
+      <div style="position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(196,149,96,.22),transparent 70%)"></div>
+      <div style="width:120px;height:120px;border-radius:32px;background:linear-gradient(135deg,rgba(196,149,96,.5),rgba(196,149,96,.12));border:1px solid rgba(196,149,96,.4);display:flex;align-items:center;justify-content:center;font-size:62px;box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 0 60px rgba(196,149,96,.45);position:relative;z-index:1">🧠</div>
+      <div style="font-family:'Poppins';font-size:46px;font-weight:900;letter-spacing:.06em;color:#F5E6CE;position:relative;z-index:1">BODHIRA</div>
+      <div style="font-size:14px;letter-spacing:5px;color:rgba(196,149,96,.85);position:relative;z-index:1">FUTURE LEARNING BEGINS HERE</div>
+      <div style="margin-top:14px;width:46px;height:46px;border:3px solid rgba(196,149,96,.25);border-top-color:var(--primary);border-radius:50%;position:relative;z-index:1"></div>
+    </div></div>
+  </div>
+
+  <!-- 01.2 Login -->
+  <div class="frame-cap"><span class="num">01.2</span><span class="t">Sign In</span><span class="s">Email / phone / username</span></div>
+  <div class="frame">
+    <div class="frame-bar"><div class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><div class="url"><span class="lock">🔒</span> bodhira.ai/login</div></div>
+    <div class="frame-view"><div class="gl-root">
+      <div class="gl-bg"><span class="gl-blob b1"></span><span class="gl-blob b2"></span><span class="gl-blob b3"></span><div class="gl-grid"></div><div class="gl-stars"></div></div>
+      <section class="gl-stage">
+        <div class="gl-brand"><img class="brand-img" src="../assets/img/logo/bodhira-logo.png" alt="Bodhira" onerror="this.closest('.gl-brand').classList.add('noimg')"><div class="m brand-mark">🧠</div><div class="brand-txt"><div class="t">Bodhira</div><div class="s">AI LEARNING</div></div></div>
+        <div class="gl-head">
+          <span class="gl-kicker"><span class="dotp"></span> AI LEARNING ARENA</span>
+          <div class="gl-title">Level up<br>your learning.</div>
+          <div class="gl-sub" data-type='["Play. Learn. Level up.","Curiosity → Mastery.","AI that grows with you."]'>Play. Learn. Level up.</div>
+          <div class="gl-scene">
+            <div class="gl-core-wrap"><span class="gl-ring r1"></span><span class="gl-ring r2"></span><div class="gl-core">🧠</div>
+              <div class="gl-node n1">📚</div><div class="gl-node n2">🎯</div><div class="gl-node n3">⚡</div><div class="gl-node n4">🏆</div></div>
+            <div class="gl-pop x1"><span class="e">⭐</span> +10 XP</div><div class="gl-pop x2"><span class="e">🚀</span> LEVEL UP!</div>
+            <div class="gl-pop x3"><span class="e">🔥</span> 7-day streak</div><div class="gl-pop x4"><span class="e">🏅</span> Badge unlocked</div>
+          </div>
+          <div class="gl-xp"><div class="row"><span>LEVEL 4</span><span>280 / 350 XP</span></div><div class="track"><div class="fill"></div></div></div>
+        </div>
+        <div></div>
+      </section>
+      <div class="gl-panel-wrap"><div class="gl-panel">
+        <div class="gl-pt">Continue your quest</div>
+        <div class="gl-ps">Pick up where you left off.</div>
+        <div class="gl-roles"><div class="gl-role active"><span class="e">🎓</span> Student</div><div class="gl-role"><span class="e">👨‍👩‍👧</span> Parent</div><div class="gl-role"><span class="e">📚</span> Teacher</div></div>
+        <div class="gl-fld"><div class="gl-input"><span class="ic">👤</span><input placeholder="Email, phone, or username"></div></div>
+        <div class="gl-fld"><div class="gl-input"><span class="ic">🔒</span><input type="password" placeholder="Password" value="password"><button class="eye">👁</button></div></div>
+        <div class="gl-meta"><label><input type="checkbox" checked> Stay in</label><a href="#">Forgot?</a></div>
+        <button class="gl-cta">Enter the Arena →</button>
+        <div class="gl-foot">New here? <a href="#">Start your free quest →</a></div>
+      </div></div>
+    </div></div>
+  </div>
+
+  <!-- 01.3 Register -->
+  <div class="frame-cap"><span class="num">01.3</span><span class="t">Student Registration</span><span class="s">Account + role + class</span></div>
+  <div class="frame">
+    <div class="frame-bar"><div class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><div class="url"><span class="lock">🔒</span> bodhira.ai/register</div></div>
+    <div class="frame-view"><div class="auth-shell">
+      <div class="auth-side">
+        <span class="badge">✦ JOIN BODHIRA</span>
+        <div><h1>Begin your<br>journey today.</h1><p class="lead">Create your student account to unlock subjects, AI tutoring, quizzes, live classes and gamified progress.</p></div>
+        <div class="auth-demo"><div class="label">WHAT YOU GET</div><div class="row" style="font-family:inherit">⭐ XP &amp; levels</div><div class="row" style="font-family:inherit">🤖 AI Doubt Solver</div><div class="row" style="font-family:inherit">📹 Live classes</div></div>
+      </div>
+      <div class="auth-form">
+        <div class="fh">Create account</div><div class="fs">Set up your Bodhira student profile.</div>
+        <div class="input-group"><label>Full name</label><input value="Rahul Verma"></div>
+        <div class="flex gap"><div class="input-group" style="flex:1"><label>Email</label><input value="rahul@bodhira.test"></div><div class="input-group" style="flex:1"><label>Phone</label><input value="+91 90000 00000"></div></div>
+        <div class="input-group"><label>Grade / Class</label><select><option>Grade 9 - A</option><option>Grade 10 - B</option></select></div>
+        <div class="input-group"><label>Password</label><input type="password" value="password"></div>
+        <button class="btn btn-primary btn-block">Create Account →</button>
+        <div style="margin-top:16px;text-align:center;font-size:13px;color:var(--text-2)">Already have an account? <a style="color:var(--primary-dark);font-weight:700">Sign in</a></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- 01.4 OTP -->
+  <div class="frame-cap"><span class="num">01.4</span><span class="t">OTP Verification</span><span class="s">Phone / email code</span></div>
+  <div class="frame">
+    <div class="frame-bar"><div class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><div class="url"><span class="lock">🔒</span> bodhira.ai/verify</div></div>
+    <div class="frame-view"><div style="min-height:560px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--bg),var(--bg-2));padding:40px">
+      <div class="card card-pad-lg" style="max-width:440px;width:100%;text-align:center;box-shadow:var(--shadow-lg)">
+        <div class="mc-icon i-gold" style="width:64px;height:64px;font-size:30px;margin:0 auto 16px">📩</div>
+        <div style="font-family:'Poppins';font-size:24px;font-weight:800">Verify your number</div>
+        <div class="sub" style="margin:6px 0 22px">We sent a 6-digit code to <b>+91 90000 00000</b></div>
+        <div class="otp-row"><div class="otp-box filled">4</div><div class="otp-box filled">2</div><div class="otp-box filled">9</div><div class="otp-box">·</div><div class="otp-box">·</div><div class="otp-box">·</div></div>
+        <button class="btn btn-primary btn-block">Verify &amp; Continue →</button>
+        <div style="margin-top:16px;font-size:13px;color:var(--text-2)">Didn't get it? <a style="color:var(--primary-dark);font-weight:700">Resend in 0:24</a></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- 01.5 Reset -->
+  <div class="frame-cap"><span class="num">01.5</span><span class="t">Reset Password</span><span class="s">Forgot / set new password</span></div>
+  <div class="frame">
+    <div class="frame-bar"><div class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><div class="url"><span class="lock">🔒</span> bodhira.ai/password/reset</div></div>
+    <div class="frame-view"><div style="min-height:560px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--bg),var(--bg-2));padding:40px">
+      <div class="card card-pad-lg" style="max-width:440px;width:100%;box-shadow:var(--shadow-lg)">
+        <div class="mc-icon i-rose" style="width:60px;height:60px;font-size:28px;margin-bottom:16px">🔑</div>
+        <div style="font-family:'Poppins';font-size:24px;font-weight:800">Set a new password</div>
+        <div class="sub" style="margin:6px 0 22px">Create a strong password you'll remember.</div>
+        <div class="input-group"><label>New password</label><input type="password" value="••••••••"></div>
+        <div class="input-group"><label>Confirm password</label><input type="password" value="••••••••"></div>
+        <div class="flex gap" style="margin:4px 0 18px"><span class="pill pill-green">✓ 8+ chars</span><span class="pill pill-green">✓ Number</span><span class="pill pill-gray">Symbol</span></div>
+        <button class="btn btn-primary btn-block">Update Password →</button>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="foot-note">Bodhira LMS · Authentication web screens — <a href="index.html" style="color:var(--primary-dark);font-weight:700">← back to library</a></div>
+</div>
+
+<script src="login.js"></script>
+<script src="reveal.js"></script>
+</body>
+</html>
