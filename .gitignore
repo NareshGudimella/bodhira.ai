@@ -32,3 +32,9 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Large media — kept on disk but out of git (GitHub rejects files over 100 MB)
+/public_html/assets/*.mp4
+/public_html/assets/**/*.mp4
+/public_html/assets/*.mov
+/public_html/assets/*.webm
