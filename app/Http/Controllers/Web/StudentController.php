@@ -226,29 +226,13 @@ class StudentController extends Controller
     public function badges()
     {
         $earned = Auth::user()->achievements()->latest('earned_at')->get()->keyBy('kind');
-
-        $badges = [];
-        foreach (array_keys(BadgeCatalog::BADGES) as $key) {
-            $b = BadgeCatalog::get($key);
-            $row = $earned->get($key);
-            $b['earned'] = (bool) $row;
-            $b['earned_at'] = $row?->earned_at;
-            $badges[] = $b;
-        }
-
-        // Earned first, then by tier (platinum → bronze).
-        usort($badges, function ($a, $c) {
-            if ($a['earned'] !== $c['earned']) {
-                return $a['earned'] ? -1 : 1;
-            }
-            return BadgeCatalog::tierRank($c['tier']) <=> BadgeCatalog::tierRank($a['tier']);
-        });
+        $c = BadgeCatalog::collection($earned);
 
         return view('student.badges', [
-            'badges'      => $badges,
-            'earnedCount' => $earned->count(),
-            'total'       => count(BadgeCatalog::BADGES),
-            'totalXp'     => (int) $earned->sum(fn ($a) => $a->meta['xp'] ?? 0),
+            'badges'      => $c['badges'],
+            'earnedCount' => $c['earned_count'],
+            'total'       => $c['total'],
+            'totalXp'     => $c['total_xp'],
         ]);
     }
 

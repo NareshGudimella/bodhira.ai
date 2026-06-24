@@ -4,12 +4,63 @@ namespace App\Http\Controllers\Cms;
 
 use App\Http\Controllers\Controller;
 use App\Models\Cms\ContactMessage;
+use App\Models\Cms\DemoRequest;
 use App\Models\Cms\NewsletterSubscriber;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class LeadController extends Controller
 {
+    /** Demo registrations, filtered by the School / Student tab. */
+    public function demos(Request $request)
+    {
+        $type = in_array($request->query('type'), ['school', 'student'], true)
+            ? $request->query('type')
+            : 'school';
+
+        $demos = DemoRequest::ofType($type)
+            ->when($request->query('status'), fn ($q, $s) => $q->where('status', $s))
+            ->latest()
+            ->paginate(20)
+            ->withQueryString();
+
+        $counts = [
+            'school' => DemoRequest::where('type', 'school')->count(),
+            'student' => DemoRequest::where('type', 'student')->count(),
+        ];
+
+        return view('cms.leads.demos', compact('demos', 'type', 'counts'));
+    }
+
+    public function demoStatus(Request $request, DemoRequest $demo)
+    {
+        $demo->update($request->validate([
+            'status' => ['required', Rule::in(['new', 'contacted', 'scheduled', 'closed'])],
+        ]));
+
+        return back()->with('status', 'Demo request updated.');
+    }
+
+    public function demoDestroy(DemoRequest $demo)
+    {
+        $demo->delete();
+
+        return back()->with('status', 'Demo request deleted.');
+    }
+
+    public function demosExport(Request $request): StreamedResponse
+    {
+        $type = in_array($request->query('type'), ['school', 'student'], true) ? $request->query('type') : null;
+
+        return $this->csv(
+            ($type ?: 'all').'-demo-requests.csv',
+            ['Type', 'Name', 'Email', 'Phone', 'City', 'Board', 'Organization', 'Designation', 'Students', 'Class', 'Message', 'Status', 'Received'],
+            DemoRequest::ofType($type)->latest()->cursor(),
+            fn (DemoRequest $d) => [$d->type, $d->name, $d->email, $d->phone, $d->city, $d->board, $d->organization, $d->designation, $d->student_count, $d->grade, $d->message, $d->status, $d->created_at]
+        );
+    }
+
     public function contacts(Request $request)
     {
         $messages = ContactMessage::query()

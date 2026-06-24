@@ -119,7 +119,7 @@
                 @endforeach
             </div>
             <div class="text-center mt-50">
-                <a href="{{ url('/contact') }}" class="ed-primary-btn">Book a Demo</a>
+                <a href="{{ route('book.demo') }}" class="ed-primary-btn">Book a Demo</a>
                 <a href="{{ route('register.student') }}" class="ed-primary-btn" style="background:#fff !important;color:#5C1A26 !important;border:1px solid #C49560 !important;">Get Started</a>
             </div>
         </div>

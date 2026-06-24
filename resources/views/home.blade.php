@@ -18,7 +18,7 @@
                                 complete learning ecosystem where every child can <strong>Learn. Visualize. Understand. Excel.</strong></p>
                         </div>
                         <div class="hero-btn-wrap">
-                            <a href="{{ url('/contact') }}" class="ed-primary-btn">Book a Demo</a>
+                            <a href="{{ route('book.demo') }}" class="ed-primary-btn">Book a Demo</a>
                             <a href="{{ route('register.student') }}" class="ed-primary-btn" style="background:#fff !important;color:#5C1A26 !important;border:1px solid #C49560 !important;">Get Started</a>
                         </div>
                         <div class="hero-author">
@@ -58,8 +58,8 @@
                         <div class="about-img-1">
                             <img src="{{ asset_v('assets/img/images/about-img-1.jpg') }}" alt="about">
                             <div class="video-btn">
-                                <a class="video-popup venobox" data-autoplay="true" data-vbtype="video"
-                                    href="{{ asset('assets/'.rawurlencode('Nationalism_of_india_Chapter_01_v01 (1).mp4')).'?v='.(@filemtime(public_path('assets/Nationalism_of_india_Chapter_01_v01 (1).mp4')) ?: '') }}">
+                                <a href="javascript:void(0)" class="video-popup vdo-play"
+                                    data-vdo-video="{{ cms_setting('media.home_video_id', config('services.vdocipher.video_id')) }}">
                                     <div class="play-btn">
                                         <i class="fa-sharp fa-solid fa-play"></i>
                                     </div>
@@ -1617,4 +1617,6 @@
         </div>
     </section>
     <!-- ./ blog-section -->
+
+    @include('partials.vdocipher-player')
 @endsection

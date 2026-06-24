@@ -56,6 +56,45 @@ class BadgeCatalog
         return ['label' => $label, 'stops' => $stops, 'glow' => $glow];
     }
 
+    /**
+     * Merge the full catalog with a student's earned achievements (keyed by
+     * `kind`). Single source of truth for both the web badges page and the
+     * mobile API. Earned badges sort first, then by tier (platinum → bronze).
+     *
+     * @param  \Illuminate\Support\Collection  $earnedByKind  Achievement models keyed by `kind`.
+     * @return array{badges: array<int, array>, earned_count: int, total: int, total_xp: int, completion_percent: int}
+     */
+    public static function collection(\Illuminate\Support\Collection $earnedByKind): array
+    {
+        $badges = [];
+        foreach (array_keys(self::BADGES) as $key) {
+            $b = self::get($key);
+            $row = $earnedByKind->get($key);
+            $b['earned'] = (bool) $row;
+            $b['earned_at'] = $row?->earned_at;
+            $badges[] = $b;
+        }
+
+        usort($badges, function ($a, $c) {
+            if ($a['earned'] !== $c['earned']) {
+                return $a['earned'] ? -1 : 1;
+            }
+
+            return self::tierRank($c['tier']) <=> self::tierRank($a['tier']);
+        });
+
+        $total = count(self::BADGES);
+        $earnedCount = $earnedByKind->count();
+
+        return [
+            'badges' => $badges,
+            'earned_count' => $earnedCount,
+            'total' => $total,
+            'total_xp' => (int) $earnedByKind->sum(fn ($a) => $a->meta['xp'] ?? 0),
+            'completion_percent' => $total > 0 ? (int) round($earnedCount / $total * 100) : 0,
+        ];
+    }
+
     /** platinum > gold > silver > bronze — for picking the "headline" badge. */
     public static function tierRank(string $tier): int
     {

@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    // VdoCipher — secure DRM video hosting. https://www.vdocipher.com/docs/swagger/
+    'vdocipher' => [
+        'api_secret' => env('VDOCIPHER_API_SECRET'),
+        'video_id' => env('VDOCIPHER_VIDEO_ID', 'a69b203eb0fe4c5196ecf06e6261c66c'),
+        // Dynamic watermark text overlaid on playback (deters screenshots/recording). Empty = off.
+        'watermark' => env('VDOCIPHER_WATERMARK', 'Bodhira.ai'),
+    ],
+
 ];

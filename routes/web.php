@@ -100,6 +100,15 @@ Route::post('contact-submit', [PageController::class, 'contactSubmit'])
 Route::post('/newsletter', [PageController::class, 'newsletterSubscribe'])
     ->middleware('throttle:8,1')->name('newsletter.subscribe');
 
+// VdoCipher playback OTP — fetched on play so secure-video OTPs stay fresh.
+Route::get('/video/otp', [\App\Http\Controllers\VideoController::class, 'otp'])
+    ->middleware('throttle:30,1')->name('video.otp');
+
+// "Book a Demo" registration — School or Student.
+Route::get('/book-demo', [\App\Http\Controllers\DemoController::class, 'form'])->name('book.demo');
+Route::post('/book-demo', [\App\Http\Controllers\DemoController::class, 'store'])
+    ->middleware('throttle:8,1')->name('book.demo.store');
+
 // Public "interested student" registration / enquiry form — captured for super admin.
 Route::get('/student-registration', [PageController::class, 'enquiryForm'])->name('student.enquiry');
 Route::post('/student-registration', [PageController::class, 'enquiryStore'])
@@ -314,6 +323,11 @@ Route::middleware(['auth', 'role:super_admin,web_admin'])->prefix('cms')->name('
     Route::get('/subscribers', [\App\Http\Controllers\Cms\LeadController::class, 'subscribers'])->name('subscribers.index');
     Route::get('/subscribers/export', [\App\Http\Controllers\Cms\LeadController::class, 'subscribersExport'])->name('subscribers.export');
     Route::delete('/subscribers/{subscriber}', [\App\Http\Controllers\Cms\LeadController::class, 'subscriberDestroy'])->name('subscribers.destroy');
+    // Demo registrations (School / Student)
+    Route::get('/demos', [\App\Http\Controllers\Cms\LeadController::class, 'demos'])->name('demos.index');
+    Route::get('/demos/export', [\App\Http\Controllers\Cms\LeadController::class, 'demosExport'])->name('demos.export');
+    Route::patch('/demos/{demo}', [\App\Http\Controllers\Cms\LeadController::class, 'demoStatus'])->name('demos.status');
+    Route::delete('/demos/{demo}', [\App\Http\Controllers\Cms\LeadController::class, 'demoDestroy'])->name('demos.destroy');
 });
 
 // ----- Site Image manager -----

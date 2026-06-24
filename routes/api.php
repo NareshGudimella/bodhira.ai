@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\Student\AiApiController as StudentAiApiControlle
 use App\Http\Controllers\Api\V1\SuperAdmin\SuperAdminApiController;
 use App\Http\Controllers\Api\V1\Student\LessonController as StudentLessonController;
 use App\Http\Controllers\Api\V1\Student\QuizController as StudentQuizController;
+use App\Http\Controllers\Api\V1\Chat\ChatApiController;
 use App\Http\Controllers\Api\V1\Parent\ParentApiController;
 use App\Http\Controllers\Api\V1\Student\StudentHomeController;
 use App\Http\Controllers\Api\V1\Student\SubjectController as StudentSubjectController;
@@ -48,6 +49,7 @@ Route::prefix('v1')->group(function () {
         Route::middleware('role:student')->prefix('student')->group(function () {
             Route::get('home', [StudentHomeController::class, 'home']);
             Route::get('profile', [StudentHomeController::class, 'profile']);
+            Route::get('badges', [StudentHomeController::class, 'badges']);
 
             Route::get('subjects', [StudentSubjectController::class, 'index']);
             Route::get('subjects/{subject}', [StudentSubjectController::class, 'show']);
@@ -96,6 +98,16 @@ Route::prefix('v1')->group(function () {
             Route::get('live-classes/{live}', [TeacherLiveClassApiController::class, 'show']);
             Route::post('live-classes/{live}/cancel', [TeacherLiveClassApiController::class, 'cancel']);
         });
+        // Parent ↔ teacher direct messaging (shared by both roles).
+        Route::middleware('role:teacher,parent')->prefix('chat')->group(function () {
+            Route::get('/', [ChatApiController::class, 'index']);
+            Route::get('contacts', [ChatApiController::class, 'contacts']);
+            Route::post('with-teacher/{student}', [ChatApiController::class, 'withTeacher']);
+            Route::post('with-parent/{student}', [ChatApiController::class, 'withParent']);
+            Route::get('{conversation}', [ChatApiController::class, 'show']);
+            Route::post('{conversation}/messages', [ChatApiController::class, 'send'])->middleware('throttle:60,1');
+        });
+
         Route::middleware('role:parent')->prefix('parent')->group(function () {
             Route::get('home', [ParentApiController::class, 'home']);
             Route::get('children', [ParentApiController::class, 'children']);

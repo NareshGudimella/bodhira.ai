@@ -107,6 +107,7 @@
       ['cms.media.index', 'fa-photo-film', 'Media'],
     ],
     'Leads' => [
+      ['cms.demos.index', 'fa-calendar-check', 'Demo Requests'],
       ['cms.contacts.index', 'fa-inbox', 'Contact Messages'],
       ['cms.subscribers.index', 'fa-envelope-open-text', 'Newsletter'],
     ],
